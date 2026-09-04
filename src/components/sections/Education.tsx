@@ -49,7 +49,7 @@ export function Education() {
           {educationList.map((edu, i) => (
             <AnimateOnScroll key={i} delay={80}>
               <article
-                className="card-hover-light grid sm:grid-cols-[auto_1fr] gap-6 sm:gap-10 p-8 sm:p-10 rounded-2xl"
+                className="card-hover-light grid sm:grid-cols-[auto_1fr] gap-5 sm:gap-10 p-5 sm:p-8 lg:p-10 rounded-2xl"
                 style={{
                   background: "#ffffff",
                   border: "1px solid rgba(17,17,20,0.08)",

@@ -69,8 +69,8 @@
   --border-strong:     var(--light-border-strong);
 
   /* ── Layout ── */
-  --section-y: clamp(5rem, 10vh, 8.5rem);
-  --section-x: clamp(1.5rem, 6vw, 6rem);
+  --section-y: clamp(3.5rem, 8vh, 7.5rem);
+  --section-x: clamp(1rem, 5vw, 5rem);
   --container:  76rem;
 
   /* ── Radius ── */
@@ -172,6 +172,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
 }
 
 body {
@@ -180,6 +184,38 @@ body {
   font-family: var(--font-sans);
   min-height: 100dvh;
   overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* User Preference: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Touch Input Mechanism Query */
+@media (pointer: coarse) {
+  a, button, input, select, textarea {
+    touch-action: manipulation;
+  }
 }
 
 :focus { outline: none; }
@@ -362,6 +398,9 @@ a { color: inherit; text-decoration: none; }
 /* Light → Dark wave divider using elliptical clip */
 .section-wave-light-to-dark {
   position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 .section-wave-light-to-dark::before {
   content: "";
@@ -369,7 +408,8 @@ a { color: inherit; text-decoration: none; }
   left: 50%;
   transform: translateX(-50%);
   bottom: -80px;
-  width: 130vw;
+  width: 100%;
+  max-width: 100%;
   height: 160px;
   border-radius: 50%;
   background: var(--dark-bg);

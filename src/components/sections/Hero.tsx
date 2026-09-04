@@ -37,7 +37,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-dvh flex flex-col justify-center pt-28 pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      className="relative min-h-dvh flex flex-col justify-center pt-24 pb-28 sm:pt-28 sm:pb-36 px-4 sm:px-8 lg:px-16 overflow-hidden w-full max-w-full"
       style={{ background: "#e8e8e5", color: "#111114" }}
     >
       {/* Subtle Dot grid background — dark dots on light background */}
@@ -53,19 +53,19 @@ export function Hero() {
       />
 
       <div className="relative z-10 max-w-[var(--container)] mx-auto w-full">
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
 
           {/* Left — Editorial Typography with Original Full Content */}
           <div
-            className="max-w-2xl"
+            className="max-w-2xl w-full"
             style={{
               opacity: mounted ? 1 : 0,
               transform: mounted ? "none" : "translateY(24px)",
               transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)",
             }}
           >
-            {/* Social Icons row with 36px click target */}
-            <div className="flex items-center gap-2 mb-6" role="list" aria-label="Social links">
+            {/* Social Icons row with accessible touch target */}
+            <div className="flex items-center gap-1.5 sm:gap-2 mb-6" role="list" aria-label="Social links">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -75,7 +75,7 @@ export function Hero() {
                     target={social.href.startsWith("mailto") ? undefined : "_blank"}
                     rel={social.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                     aria-label={social.label}
-                    className="p-2 rounded-full inline-flex items-center justify-center transition-all duration-200 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] p-2 sm:p-2.5 rounded-full inline-flex items-center justify-center transition-all duration-200 cursor-pointer touch-manipulation"
                     style={{ color: "#52525b" }}
                     role="listitem"
                     onMouseEnter={(e) => {
@@ -94,19 +94,19 @@ export function Hero() {
             </div>
 
             {/* Location + Availability Dot */}
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <span className="font-mono text-[0.65rem] tracking-[0.28em] uppercase" style={{ color: "#71717a" }}>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+              <span className="font-mono text-[0.62rem] sm:text-[0.65rem] tracking-[0.22em] sm:tracking-[0.28em] uppercase" style={{ color: "#71717a" }}>
                 {siteConfig.location}
               </span>
               <span className="w-1 h-1 rounded-full" style={{ background: "rgba(17,17,20,0.20)" }} aria-hidden="true" />
-              <span className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.16em] uppercase" style={{ color: "#52525b" }}>
+              <span className="flex items-center gap-2 font-mono text-[0.6rem] sm:text-[0.62rem] tracking-[0.14em] uppercase" style={{ color: "#52525b" }}>
                 <AvailabilityDot />
                 {t("hero.available")}
               </span>
             </div>
 
-            {/* Name — Big Editorial Serif */}
-            <h1 className="font-serif text-[clamp(3.6rem,8vw,6.8rem)] leading-[0.92] tracking-tight mb-6" style={{ color: "#111114" }}>
+            {/* Name — Big Editorial Serif with fluid responsive clamp */}
+            <h1 className="font-serif text-[clamp(2.4rem,8.5vw,6.8rem)] leading-[0.94] tracking-tight mb-5 sm:mb-6 break-words" style={{ color: "#111114" }}>
               <span className="block font-normal text-[0.42em] font-sans tracking-[0.14em] uppercase mb-2 not-italic" style={{ color: "#71717a" }}>
                 {t("hero.greeting")}
               </span>

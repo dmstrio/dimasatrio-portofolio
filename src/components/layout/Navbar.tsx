@@ -53,7 +53,7 @@ export function Navbar() {
       {/* ── Header ── */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between transition-all duration-500 ${
-          scrolled ? "py-3 px-6 sm:px-10 lg:px-16" : "py-5 px-6 sm:px-10 lg:px-16"
+          scrolled ? "py-2.5 px-4 sm:px-8 lg:px-16" : "py-4 px-4 sm:px-8 lg:px-16"
         }`}
         aria-label="Main navigation"
       >

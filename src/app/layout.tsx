@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Inter,
   Instrument_Serif,
@@ -29,6 +29,13 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#e8e8e5",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -84,12 +91,12 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} overflow-x-clip max-w-full w-full`}
     >
-      <body className="min-h-dvh flex flex-col font-sans antialiased" style={{ background: "#f5f5f2", color: "#111114" }}>
+      <body className="min-h-dvh flex flex-col font-sans antialiased overflow-x-clip max-w-full w-full" style={{ background: "#f5f5f2", color: "#111114" }}>
         <LanguageProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
           <Footer />
         </LanguageProvider>
       </body>

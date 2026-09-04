@@ -15,7 +15,7 @@ export function ResumeCTA() {
       <div className="section-container py-16 sm:py-20">
         <AnimateOnScroll>
           <div
-            className="card-hover-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 p-8 sm:p-12 rounded-2xl"
+            className="card-hover-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-8 p-6 sm:p-10 lg:p-12 rounded-2xl"
             style={{
               background: "#ffffff",
               border: "1px solid rgba(17,17,20,0.08)",

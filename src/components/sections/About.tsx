@@ -49,15 +49,25 @@ export function About() {
     <section
       id="about"
       aria-label={language === "id" ? "Tentang Saya" : "About"}
-      className="dark-section relative"
+      className="dark-section relative overflow-hidden"
       style={{ background: "#111114" }}
     >
-      {/* Curved top divider — prominent smooth arch (melengkung) connection from Hero */}
-      <div
-        className="absolute left-1/2 -top-24 w-[140vw] h-48 rounded-[50%] pointer-events-none"
-        style={{ background: "#111114", transform: "translateX(-50%)" }}
-        aria-hidden="true"
-      />
+      {/* Curved top divider — elegant intrinsic SVG arch upward connection from Hero */}
+      <div className="w-full overflow-hidden leading-none pointer-events-none -mt-8 sm:-mt-14 md:-mt-20 relative z-20">
+        <svg
+          viewBox="0 0 1440 80"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-8 sm:h-14 md:h-20 block"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,80 C480,0 960,0 1440,80 L1440,80 L0,80 Z"
+            fill="#111114"
+          />
+        </svg>
+      </div>
 
       {/* Statement & Content — Compact vertical padding (py-12 sm:py-16) */}
       <div className="section-container pt-12 pb-14 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 relative z-10">

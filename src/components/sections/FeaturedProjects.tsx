@@ -60,7 +60,7 @@ export function FeaturedProjects() {
             >
               <div className="grid lg:grid-cols-[1fr_auto] gap-0">
                 {/* Content */}
-                <div className="p-8 sm:p-10 lg:p-12 flex flex-col gap-6">
+                <div className="p-5 sm:p-8 lg:p-12 flex flex-col gap-6">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-3 mb-3">
@@ -171,7 +171,7 @@ export function FeaturedProjects() {
               <AnimateOnScroll key={project.slug} delay={i * 80}>
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="group flex flex-col gap-5 p-8 rounded-2xl card-hover-dark-sm h-full"
+                  className="group flex flex-col gap-5 p-5 sm:p-8 rounded-2xl card-hover-dark-sm h-full"
                   style={{
                     background: "#16161a",
                     border: "1px solid rgba(255,255,255,0.08)",
