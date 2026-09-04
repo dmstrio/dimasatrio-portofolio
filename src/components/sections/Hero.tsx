@@ -6,6 +6,7 @@ import { Mail, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
+import { useResumeModal } from "@/context/ResumeModalContext";
 
 const socialLinks = [
   { label: "GitHub", href: siteConfig.socials.github, icon: GithubIcon },
@@ -27,6 +28,7 @@ function AvailabilityDot() {
 export function Hero() {
   const [mounted, setMounted] = useState(false);
   const { language, t } = useLanguage();
+  const { openResumeModal } = useResumeModal();
 
   useEffect(() => {
     setMounted(true);
@@ -182,28 +184,28 @@ export function Hero() {
               >
                 {t("hero.viewProjects")}
               </a>
-              <a
-                href={siteConfig.resume.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase transition-all duration-300"
+              <button
+                type="button"
+                onClick={openResumeModal}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase transition-all duration-300 cursor-pointer"
                 style={{
                   background: "transparent",
                   color: "#52525b",
                   border: "1px solid rgba(17,17,20,0.20)",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "#111114";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#111114";
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = "#111114";
+                  (e.currentTarget as HTMLButtonElement).style.color = "#111114";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(17,17,20,0.20)";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#52525b";
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(17,17,20,0.20)";
+                  (e.currentTarget as HTMLButtonElement).style.color = "#52525b";
                 }}
+                aria-label="Open Resume Modal"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 {t("hero.resume")}
-              </a>
+              </button>
             </div>
           </div>
 

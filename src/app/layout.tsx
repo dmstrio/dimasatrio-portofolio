@@ -9,6 +9,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ResumeModalProvider } from "@/context/ResumeModalContext";
+import { ResumeModal } from "@/components/resume/ResumeModal";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -95,9 +97,12 @@ export default function RootLayout({
     >
       <body className="min-h-dvh flex flex-col font-sans antialiased overflow-x-clip max-w-full w-full" style={{ background: "#f5f5f2", color: "#111114" }}>
         <LanguageProvider>
-          <Navbar />
-          <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
-          <Footer />
+          <ResumeModalProvider>
+            <Navbar />
+            <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
+            <Footer />
+            <ResumeModal />
+          </ResumeModalProvider>
         </LanguageProvider>
       </body>
     </html>

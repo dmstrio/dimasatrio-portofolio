@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { X, Menu } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
+import { useResumeModal } from "@/context/ResumeModalContext";
 
 const socialLinks = [
   { label: "GitHub", href: siteConfig.socials.github },
@@ -16,6 +17,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { language, setLanguage, toggleLanguage, t } = useLanguage();
+  const { openResumeModal } = useResumeModal();
 
   const navLinks = [
     { label: t("nav.home"), href: "#home", index: "01" },
@@ -274,22 +276,43 @@ export function Navbar() {
           <ul role="list" className="flex flex-wrap gap-x-6 gap-y-2">
             {socialLinks.map((social) => (
               <li key={social.label}>
-                <a
-                  href={social.href}
-                  target={social.href.startsWith("http") ? "_blank" : undefined}
-                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="font-mono text-[0.65rem] tracking-[0.10em] uppercase transition-colors duration-200"
-                  tabIndex={isOpen ? 0 : -1}
-                  style={{ color: "rgba(244,244,241,0.45)" }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "#f4f4f1";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "rgba(244,244,241,0.45)";
-                  }}
-                >
-                  {social.label}
-                </a>
+                {social.label === "Resume" ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      openResumeModal();
+                    }}
+                    className="font-mono text-[0.65rem] tracking-[0.10em] uppercase transition-colors duration-200 cursor-pointer"
+                    tabIndex={isOpen ? 0 : -1}
+                    style={{ color: "rgba(244,244,241,0.45)" }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLElement).style.color = "#f4f4f1";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLElement).style.color = "rgba(244,244,241,0.45)";
+                    }}
+                  >
+                    {social.label}
+                  </button>
+                ) : (
+                  <a
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="font-mono text-[0.65rem] tracking-[0.10em] uppercase transition-colors duration-200"
+                    tabIndex={isOpen ? 0 : -1}
+                    style={{ color: "rgba(244,244,241,0.45)" }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLElement).style.color = "#f4f4f1";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLElement).style.color = "rgba(244,244,241,0.45)";
+                    }}
+                  >
+                    {social.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
