@@ -1,0 +1,568 @@
+@import "tailwindcss";
+
+/* ============================================================
+   COLOR PHILOSOPHY — Extracted from iqmal.dev + Adapted
+   ============================================================
+
+   iqmal.dev uses a LIGHT chrome UI layer on a DARK canvas:
+   - Navigation: warm cream pill (rgba(232,232,229,0.86)) on dark
+   - Canvas: #0b0b0d near-black (dominant)
+   - Text: #f4f4f1 warm off-white (primary), rgba(244,244,241,0.45) (muted)
+   - Accent: #aeb8b0 muted sage (menu hover, numbering, availability indicator)
+   - Menu panel: #1e1e1e dark with f4f4f1 text
+   - Profile card: #0b0b0d dark with white/10 borders
+   - Borders: rgba(255,255,255,0.10–0.18)
+
+   FOR DIMAS: We adapt this into a DUAL-TONE system:
+   - LIGHT sections: #f5f5f2 warm canvas, #111114 near-black text (70%)
+   - DARK sections:  #0b0b0d deep obsidian, #f4f4f1 off-white text (30%)
+   - Shared: monochromatic, editorial, no neon or saturated colors
+   ============================================================ */
+
+/* ============================================================
+   DESIGN TOKENS — Light Theme (default, matches iqmal.dev "light" sections)
+   ============================================================ */
+
+:root {
+  /* ── LIGHT CANVAS (60–70% of the site) ── */
+  --light-bg:          #f5f5f2;       /* Warm near-white — main light background */
+  --light-bg-subtle:   #edede9;       /* Slightly deeper — light section alternate */
+  --light-surface:     #ffffff;       /* Card white surface */
+  --light-surface-2:   #f0f0ec;       /* Elevated card — hover state */
+  --light-text:        #111114;       /* Near-black — primary heading & body text */
+  --light-text-muted:  #4a4a52;       /* Medium dark gray — secondary text */
+  --light-text-subtle: #8e8e98;       /* Muted gray — labels, metadata */
+  --light-border:      rgba(17, 17, 20, 0.10);  /* Subtle dark border */
+  --light-border-strong: rgba(17, 17, 20, 0.20); /* Stronger on hover */
+
+  /* ── DARK CANVAS (30–40% of the site) ── */
+  --dark-bg:           #0b0b0d;       /* iqmal.dev exact: deep obsidian */
+  --dark-bg-subtle:    #111114;       /* iqmal.dev exact: section alternate */
+  --dark-surface:      #16161a;       /* Card on dark background */
+  --dark-surface-2:    #1e1e24;       /* Elevated on dark — hover state */
+  --dark-text:         #f4f4f1;       /* iqmal.dev exact: warm off-white */
+  --dark-text-muted:   rgba(244, 244, 241, 0.58);  /* iqmal.dev: /58 body text */
+  --dark-text-subtle:  rgba(244, 244, 241, 0.38);  /* iqmal.dev: labels */
+  --dark-border:       rgba(255, 255, 255, 0.10);  /* iqmal.dev: border-white/10 */
+  --dark-border-strong: rgba(255, 255, 255, 0.20); /* Stronger hover */
+
+  /* ── ACCENT (extracted from iqmal.dev — muted sage green) ── */
+  --accent:            #aeb8b0;       /* iqmal.dev exact: --sm-accent */
+  --accent-muted:      rgba(174, 184, 176, 0.25);
+
+  /* ── NAVBAR (iqmal.dev exact: cream glass pill style) ── */
+  --nav-bg:            rgba(232, 232, 229, 0.90); /* iqmal.dev sm-toggle bg */
+  --nav-border:        rgba(17, 17, 20, 0.12);    /* iqmal.dev sm-toggle border */
+  --nav-text:          #111114;                   /* iqmal.dev sm-logo + sm-toggle color */
+  --nav-shadow:        0 8px 30px rgba(17, 17, 20, 0.08);
+
+  /* ── SEMANTIC defaults (light mode is the base) ── */
+  --background:        var(--light-bg);
+  --background-subtle: var(--light-bg-subtle);
+  --surface:           var(--light-surface);
+  --surface-elevated:  var(--light-surface-2);
+  --foreground:        var(--light-text);
+  --foreground-muted:  var(--light-text-muted);
+  --foreground-subtle: var(--light-text-subtle);
+  --foreground-faint:  rgba(17, 17, 20, 0.08);
+  --border:            var(--light-border);
+  --border-strong:     var(--light-border-strong);
+
+  /* ── Layout ── */
+  --section-y: clamp(5rem, 10vh, 8.5rem);
+  --section-x: clamp(1.5rem, 6vw, 6rem);
+  --container:  76rem;
+
+  /* ── Radius ── */
+  --radius-sm:   0.375rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
+  --radius-2xl:  1.5rem;
+  --radius-3xl:  2rem;
+  --radius-full: 9999px;
+}
+
+/* ── DARK SECTION OVERRIDES (applied to specific sections) ── */
+.dark-section {
+  --background:        var(--dark-bg);
+  --background-subtle: var(--dark-bg-subtle);
+  --surface:           var(--dark-surface);
+  --surface-elevated:  var(--dark-surface-2);
+  --foreground:        var(--dark-text);
+  --foreground-muted:  var(--dark-text-muted);
+  --foreground-subtle: var(--dark-text-subtle);
+  --foreground-faint:  rgba(244, 244, 241, 0.06);
+  --border:            var(--dark-border);
+  --border-strong:     var(--dark-border-strong);
+  background-color:    var(--dark-bg);
+  color:               var(--dark-text);
+}
+
+@theme inline {
+  /* Tokens → Tailwind utilities */
+  --color-background:        var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-surface:           var(--surface);
+  --color-surface-elevated:  var(--surface-elevated);
+  --color-foreground:        var(--foreground);
+  --color-foreground-muted:  var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-foreground-faint:  var(--foreground-faint);
+  --color-border:            var(--border);
+  --color-border-strong:     var(--border-strong);
+  --color-accent:            var(--accent);
+  --color-accent-muted:      var(--accent-muted);
+
+  /* Ink: forced near-black — for text on light pill buttons */
+  --color-ink:               #111114;
+  /* White-ink: forced off-white — for text on dark pill buttons */
+  --color-white-ink:         #f4f4f1;
+
+  /* Fonts */
+  --font-sans:    var(--font-inter), system-ui, sans-serif;
+  --font-serif:   var(--font-instrument-serif), Georgia, serif;
+  --font-mono:    var(--font-jetbrains-mono), "Courier New", monospace;
+
+  /* Animations */
+  --animate-marquee:       marquee 32s linear infinite;
+  --animate-marquee-slow:  marquee 48s linear infinite;
+  --animate-fade-up:       fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-pulse-dot:     pulseDot 2s ease-in-out infinite;
+  --animate-scroll-bounce: scrollBounce 1.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(174, 184, 176, 0.4); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 6px rgba(174, 184, 176, 0); }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--light-bg);
+  color: var(--light-text);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Selection — High Contrast Rules */
+::selection {
+  background: #111114;
+  color: #ffffff;
+}
+
+/* Dark section selection override */
+.dark-section ::selection,
+#home ::selection,
+#about ::selection,
+#projects ::selection,
+#contact ::selection,
+.card-dark ::selection {
+  background: #f4f4f1 !important;
+  color: #111114 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--light-bg-subtle); }
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 20, 0.18);
+  border-radius: 3px;
+}
+
+/* ============================================================
+   TYPOGRAPHY BASE
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+p { line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+
+.section-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--section-x);
+}
+
+.section-padding { padding-block: var(--section-y); }
+
+/* ============================================================
+   BUTTON SYSTEM
+   ============================================================ */
+
+/* Primary button — DARK canvas: solid off-white pill */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--dark-text);
+  background: var(--dark-text);
+  color: var(--dark-bg) !important;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--dark-text) !important;
+}
+
+/* Primary button — LIGHT canvas: solid near-black pill */
+.btn-primary-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--light-text);
+  background: var(--light-text);
+  color: var(--light-bg) !important;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+  cursor: pointer;
+}
+.btn-primary-light:hover {
+  background: transparent;
+  color: var(--light-text) !important;
+}
+
+/* Secondary / ghost — dark border on light bg */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(17, 17, 20, 0.22);
+  background: transparent;
+  color: var(--light-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.3s, color 0.3s;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: var(--light-text);
+  color: var(--light-text);
+}
+
+/* ============================================================
+   MONO MICRO-LABEL
+   ============================================================ */
+
+/* Default (auto-inherits from section context) */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--foreground-subtle);
+}
+
+/* ============================================================
+   CARD SYSTEM
+   ============================================================ */
+
+/* Light editorial card */
+.card-light {
+  background: var(--light-surface);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-2xl);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card-light:hover {
+  border-color: var(--light-border-strong);
+  box-shadow: 0 12px 40px rgba(17, 17, 20, 0.10);
+}
+
+/* Dark editorial card */
+.card-dark {
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-2xl);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card-dark:hover {
+  border-color: var(--dark-border-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   SECTION DIVIDER UTILITIES
+   ============================================================ */
+
+/* Light → Dark wave divider using elliptical clip */
+.section-wave-light-to-dark {
+  position: relative;
+}
+.section-wave-light-to-dark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -80px;
+  width: 130vw;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--dark-bg);
+  z-index: 1;
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+
+/* Forced text colors for explicit overrides */
+.text-ink { color: #111114 !important; }
+.text-white-ink { color: #f4f4f1 !important; }
+.bg-ink { background-color: #111114 !important; }
+
+/* ============================================================
+   VISUAL UTILITIES
+   ============================================================ */
+
+/* Dot grid — light version */
+.dot-grid-light {
+  background-image: radial-gradient(rgba(17, 17, 20, 0.06) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+/* Dot grid — dark version */
+.dot-grid-dark {
+  background-image: radial-gradient(rgba(244, 244, 241, 0.04) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+/* Marquee fade masks */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+}
+
+/* Cursor blink */
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   INTERACTIVE COMPONENT PATTERNS (CSS-only, no JS handlers)
+   These replace JS onMouseEnter/Leave for Server Components
+   ============================================================ */
+
+/* ── DARK SECTION: Tech pill hover ── */
+.pill-dark {
+  background: #16161a;
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(244,244,241,0.58);
+  transition: border-color 0.2s, color 0.2s;
+}
+.pill-dark:hover {
+  border-color: rgba(255,255,255,0.30);
+  color: rgba(244,244,241,0.85);
+}
+
+/* ── DARK SECTION: Card hover ── */
+.card-hover-dark {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card-hover-dark:hover {
+  border-color: rgba(255,255,255,0.20) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.60);
+}
+
+/* ── DARK SECTION: Secondary card hover ── */
+.card-hover-dark-sm {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card-hover-dark-sm:hover {
+  border-color: rgba(255,255,255,0.20) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.50);
+}
+
+/* ── DARK SECTION: Ghost button/link hover ── */
+.btn-ghost-dark {
+  border: 1px solid rgba(244,244,241,0.20);
+  color: rgba(244,244,241,0.58);
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-ghost-dark:hover {
+  border-color: rgba(244,244,241,0.50);
+  color: #f4f4f1;
+}
+
+/* ── DARK SECTION: Primary fill button ── */
+.btn-fill-dark {
+  background: #f4f4f1;
+  border: 1px solid rgba(244,244,241,0.15);
+  color: #0b0b0d;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn-fill-dark:hover {
+  background: transparent;
+  color: #f4f4f1;
+  border-color: rgba(244,244,241,0.40);
+}
+
+/* ── LIGHT SECTION: Card hover ── */
+.card-hover-light {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card-hover-light:hover {
+  border-color: rgba(17,17,20,0.18) !important;
+  box-shadow: 0 12px 40px rgba(17,17,20,0.10);
+}
+
+/* ── LIGHT SECTION: Primary fill button (near-black pill) ── */
+.btn-fill-light {
+  background: #111114;
+  border: 1px solid #111114;
+  color: #f4f4f1;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-fill-light:hover {
+  background: transparent;
+  color: #111114;
+}
+
+/* ── LIGHT SECTION: Ghost button ── */
+.btn-ghost-light {
+  border: 1px solid rgba(17,17,20,0.22);
+  color: #4a4a52;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-ghost-light:hover {
+  border-color: #111114;
+  color: #111114;
+}
+
+/* ── LIGHT SECTION: Tech cell hover ── */
+.tech-cell {
+  background: #ffffff;
+  transition: background 0.3s;
+}
+.tech-cell:hover {
+  background: #f5f5f2;
+}
+
+/* ── DARK: Arrow button hover (project card arrow) ── */
+.arrow-btn-dark {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: #0b0b0d;
+  color: rgba(244,244,241,0.45);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.arrow-btn-dark:hover,
+.group:hover .arrow-btn-dark {
+  background: #f4f4f1;
+  color: #0b0b0d;
+  border-color: #f4f4f1;
+}
+
+/* ── DARK: Social icon hover ── */
+.social-icon-dark {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: #16161a;
+  color: rgba(244,244,241,0.45);
+  transition: color 0.3s, border-color 0.3s;
+}
+.social-icon-dark:hover {
+  color: #f4f4f1;
+  border-color: rgba(255,255,255,0.30);
+}
+
+/* ── FOOTER: Social icon hover ── */
+.footer-social {
+  color: rgba(244,244,241,0.35);
+  transition: color 0.2s;
+}
+.footer-social:hover {
+  color: #f4f4f1;
+}
+

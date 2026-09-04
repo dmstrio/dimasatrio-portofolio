@@ -1,0 +1,5 @@
+This folder is a placeholder.
+
+Place your resume PDF at: public/resume.pdf
+
+The portfolio's Resume CTA button and Download link both reference /resume.pdf.
