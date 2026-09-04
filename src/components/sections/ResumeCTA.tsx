@@ -1,8 +1,13 @@
+"use client";
+
 import { Download, FileText } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { siteConfig } from "@/config/site";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function ResumeCTA() {
+  const { language } = useLanguage();
+
   return (
     <section
       id="resume"
@@ -41,10 +46,12 @@ export function ResumeCTA() {
                   Curriculum Vitae
                 </p>
                 <h2 className="font-semibold text-xl sm:text-2xl tracking-tight leading-tight" style={{ color: "#111114" }}>
-                  Download my Resume
+                  {language === "id" ? "Unduh Resume / CV Saya" : "Download my Resume"}
                 </h2>
                 <p className="text-sm mt-1 leading-relaxed max-w-lg" style={{ color: "#4a4a52" }}>
-                  A complete overview of my professional experience, engineering capabilities, and academic foundation.
+                  {language === "id"
+                    ? "Ringkasan lengkap kualifikasi profesional, pengalaman pengembangan aplikasi web & mobile, keahlian teknis, dan riwayat akademik."
+                    : "A complete overview of my professional experience, engineering capabilities, and academic foundation."}
                 </p>
               </div>
             </div>
@@ -55,18 +62,14 @@ export function ResumeCTA() {
               target="_blank"
               rel="noopener noreferrer"
               download
-              className="btn-fill-light inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase shrink-0"
-              aria-label="Download resume PDF"
+              className="btn-fill-light inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase shrink-0 cursor-pointer"
+              aria-label={language === "id" ? "Unduh resume PDF" : "Download resume PDF"}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              Download PDF
+              {language === "id" ? "Unduh PDF" : "Download PDF"}
             </a>
           </div>
         </AnimateOnScroll>
-
-        <p className="mt-4 font-mono text-[0.6rem] tracking-[0.1em] uppercase text-center" style={{ color: "rgba(17,17,20,0.30)" }}>
-          Place your resume at <code style={{ color: "#8e8e98" }}>/public/resume.pdf</code> to enable direct download
-        </p>
       </div>
     </section>
   );
