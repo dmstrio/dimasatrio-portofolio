@@ -35,11 +35,10 @@ export function Hero() {
   }, []);
 
   return (
-    /* LIGHT HERO — Matched to iqmal.dev actual homepage (light warm canvas #e8e8e5) */
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-dvh flex flex-col justify-center pt-24 pb-28 sm:pt-28 sm:pb-36 px-4 sm:px-8 lg:px-16 overflow-hidden w-full max-w-full"
+      className="relative min-h-dvh flex flex-col justify-between pt-12 sm:pt-14 lg:pt-16 pb-4 sm:pb-6 px-4 sm:px-8 lg:px-16 overflow-hidden w-full max-w-full"
       style={{ background: "#e8e8e5", color: "#111114" }}
     >
       {/* Subtle Dot grid background — dark dots on light background */}
@@ -54,8 +53,9 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-[var(--container)] mx-auto w-full">
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
+      {/* Main Hero Content — Starts directly and gracefully below navbar */}
+      <div className="relative z-10 max-w-[var(--container)] mx-auto w-full pt-1 sm:pt-2">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-16 items-center">
 
           {/* Left — Editorial Typography with Original Full Content */}
           <div
@@ -280,29 +280,29 @@ export function Hero() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Scroll Indicator — Raised up clear of the dark curve */}
+      {/* Bottom Scroll Indicator — Anchored to bottom of viewport */}
+      <div
+        className="relative z-20 mt-auto pt-4 pb-2 flex flex-col items-center gap-1.5 pointer-events-none"
+        aria-hidden="true"
+        style={{
+          opacity: mounted ? 0.65 : 0,
+          transition: "opacity 1s ease 1s",
+        }}
+      >
         <div
-          className="relative z-20 mt-10 sm:mt-12 flex flex-col items-center gap-1.5 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            opacity: mounted ? 0.65 : 0,
-            transition: "opacity 1s ease 1s",
-          }}
+          className="w-4 h-7 rounded-full flex justify-center p-1"
+          style={{ border: "1.5px solid #52525b" }}
         >
           <div
-            className="w-4 h-7 rounded-full flex justify-center p-1"
-            style={{ border: "1.5px solid #52525b" }}
-          >
-            <div
-              className="w-1 h-1.5 rounded-full"
-              style={{ background: "#111114", animation: "scrollBounce 1.8s ease-in-out infinite" }}
-            />
-          </div>
-          <span className="font-mono text-[0.55rem] tracking-[0.25em] uppercase font-medium" style={{ color: "#52525b" }}>
-            {t("hero.scrollDown")}
-          </span>
+            className="w-1 h-1.5 rounded-full"
+            style={{ background: "#111114", animation: "scrollBounce 1.8s ease-in-out infinite" }}
+          />
         </div>
+        <span className="font-mono text-[0.55rem] tracking-[0.25em] uppercase font-medium" style={{ color: "#52525b" }}>
+          {t("hero.scrollDown")}
+        </span>
       </div>
     </section>
   );

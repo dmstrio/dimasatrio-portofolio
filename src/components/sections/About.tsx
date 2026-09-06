@@ -69,8 +69,8 @@ export function About() {
         </svg>
       </div>
 
-      {/* Statement & Content — Compact vertical padding (py-12 sm:py-16) */}
-      <div className="section-container pt-12 pb-14 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 relative z-10">
+      {/* Statement & Content — Balanced vertical padding */}
+      <div className="section-container pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 relative z-10">
         
         {/* Main Statement — Smooth Scroll Reveal */}
         <AnimateOnScroll delay={50} direction="up">
