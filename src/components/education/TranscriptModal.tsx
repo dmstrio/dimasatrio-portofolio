@@ -69,6 +69,7 @@ export function TranscriptModal({ isOpen, onClose }: Props) {
 
       {/* Modal Window */}
       <div
+        data-lenis-prevent
         className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl z-10"
         style={{
           background: "#16161a",

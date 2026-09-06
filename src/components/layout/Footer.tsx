@@ -43,22 +43,22 @@ export function Footer() {
       style={{ background: "#0b0b0d" }}
       aria-label="Site footer"
     >
-      {/* CTA Section */}
-      <div className="section-container py-20 sm:py-24 lg:py-32" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+      {/* CTA Section — Proportional, compact, and balanced */}
+      <div className="section-container py-10 sm:py-12 lg:py-16" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="max-w-3xl">
           <p
-            className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-5"
+            className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-3"
             style={{ color: "rgba(244,244,241,0.38)" }}
           >
             {t("footer.label")}
           </p>
           <h2
-            className="font-serif italic text-[clamp(2.6rem,6vw,5.2rem)] leading-none tracking-tight mb-8"
+            className="font-serif italic text-[clamp(2.4rem,5.5vw,4.6rem)] leading-none tracking-tight mb-4"
             style={{ color: "#f4f4f1" }}
           >
             {t("footer.title")}
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed max-w-xl mb-10" style={{ color: "rgba(244,244,241,0.55)" }}>
+          <p className="text-sm sm:text-base leading-relaxed max-w-xl mb-6 sm:mb-8" style={{ color: "rgba(244,244,241,0.55)" }}>
             {t("footer.subtitle")}
           </p>
           <div className="flex flex-wrap gap-4">
@@ -87,7 +87,7 @@ export function Footer() {
 
       {/* Footer Bar */}
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <div className="section-container py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="section-container py-4 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           {/* Left */}
           <div className="flex items-center gap-5">
             <span
