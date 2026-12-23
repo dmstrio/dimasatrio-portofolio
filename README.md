@@ -6,6 +6,8 @@
 
 *A bilingual digital portfolio showcasing software projects, technical skills, professional experience, and academic achievements.*
 
+[![Live Portfolio](https://img.shields.io/badge/LIVE_PORTFOLIO-dimasatrio.net-222222?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dimasatrio.net/)
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -15,8 +17,7 @@
 
 </div>
 
-<!-- Once deployed, add a verified live website link above.
-Add a screenshot to docs/preview.png, then uncomment:
+<!-- Save the authentic website screenshot as docs/preview.png, then uncomment:
 <p align="center">
   <img src="docs/preview.png" alt="Dimas Satrio Nugroho developer portfolio homepage" width="900" />
 </p>
@@ -25,6 +26,8 @@ Add a screenshot to docs/preview.png, then uncomment:
 ---
 
 ## Overview
+
+**Live website:** [www.dimasatrio.net](https://www.dimasatrio.net/)
 
 This personal developer portfolio serves as a centralized platform for presenting my work, technical background, and development journey. Rather than simply listing technologies or repository links, it documents selected projects through detailed case studies that communicate their purpose, approach, implementation, and outcomes.
 
@@ -225,13 +228,13 @@ The project can be deployed to a hosting platform that supports Next.js, such as
 
 Before publishing:
 
-1. Set the verified production domain in `src/config/site.ts` so metadata and sitemap URLs are correct.
+1. Update `src/config/site.ts` to match the live domain, `https://www.dimasatrio.net`, so metadata and sitemap URLs are correct.
 2. Update repository links in the project data after any GitHub repository rename.
 3. Verify that resume and transcript files contain only information intended for public viewing.
 4. Run lint and production build checks.
-5. Add the verified live website URL to the README header.
+5. Keep the live website link and screenshot in this README up to date.
 
-The source currently contains a configured domain placeholder and an Open Graph image setting marked for completion; a live deployment is not asserted here.
+The archived source contains a different configured domain and an Open Graph image setting marked for completion. The live portfolio is available at [www.dimasatrio.net](https://www.dimasatrio.net/).
 
 ## Developer
 
