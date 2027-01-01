@@ -25,6 +25,11 @@ const categoryLabelsId: Record<string, string> = {
   "Tools & DevOps": "Tools & DevOps",
 };
 
+const CHAMFER_STYLE = {
+  clipPath:
+    "polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)",
+};
+
 export function Technologies() {
   const { language, t } = useLanguage();
 
@@ -41,45 +46,49 @@ export function Technologies() {
     >
       <div className="section-container section-padding">
         <AnimateOnScroll>
-          <div className="flex flex-col items-start mb-14">
-            <p
-              className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-4"
-              style={{ color: "rgba(17,17,20,0.38)" }}
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+            <h2
+              id="tech-heading"
+              className="italic text-[clamp(2.4rem,5vw,3.5rem)] font-bold tracking-tight leading-none"
+              style={{ color: "#111114", fontFamily: "Cambria, Georgia, serif" }}
             >
-              {t("tech.label")}
+              {t("tech.title")}
+            </h2>
+            <p
+              className="text-sm sm:max-w-xs leading-relaxed text-justify"
+              style={{
+                color: "#4a4a52",
+                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
+              }}
+            >
+              {t("tech.subtitle")}
             </p>
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 w-full">
-              <h2
-                id="tech-heading"
-                className="text-[clamp(2rem,4.5vw,3rem)] font-semibold uppercase tracking-tight leading-none"
-                style={{ color: "#111114" }}
-              >
-                {t("tech.title")}
-              </h2>
-              <p className="text-sm sm:max-w-xs sm:text-right leading-relaxed" style={{ color: "#4a4a52" }}>
-                {t("tech.subtitle")}
-              </p>
-            </div>
           </div>
         </AnimateOnScroll>
 
-        {/* 4-column grid — white cells with subtle dark borders */}
-        <div
-          className="grid sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden"
-          style={{
-            border: "1px solid rgba(17,17,20,0.10)",
-            gap: "1px",
-            background: "rgba(17,17,20,0.08)",
-          }}
-        >
+        {/* 4-column chamfered boxes */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           {categories.map((category, ci) => {
             const catSkills = skills.filter((s) => s.category === category);
             const displayCat = language === "id" ? (categoryLabelsId[category] || category) : category;
 
             return (
               <AnimateOnScroll key={category} delay={ci * 80}>
-                {/* tech-cell CSS class handles hover background */}
-                <div className="tech-cell p-7 sm:p-8 h-full flex flex-col gap-6">
+                <div
+                  className="h-full transition-colors duration-300"
+                  style={{
+                    ...CHAMFER_STYLE,
+                    padding: "1px",
+                    background: "rgba(17,17,20,0.12)",
+                  }}
+                >
+                  <div
+                    className="tech-cell p-6 sm:p-7 h-full flex flex-col gap-6"
+                    style={{
+                      ...CHAMFER_STYLE,
+                      background: "#ffffff",
+                    }}
+                  >
                   <div>
                     <p
                       className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-2"
@@ -130,6 +139,7 @@ export function Technologies() {
                       </li>
                     ))}
                   </ul>
+                  </div>
                 </div>
               </AnimateOnScroll>
             );
