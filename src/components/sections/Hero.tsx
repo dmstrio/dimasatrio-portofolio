@@ -243,7 +243,7 @@ export function Hero() {
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 420px"
-                    className="object-cover object-[center_42%] grayscale contrast-[1.05] brightness-[0.98] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                    className="object-cover object-[center_42%] contrast-[1.05] brightness-[0.98] group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div
                     className="absolute inset-0"

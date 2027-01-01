@@ -19,7 +19,6 @@ const CHAMFER_SM_STYLE = {
 export function Experience() {
   const { language, t } = useLanguage();
   const experiences = getExperiences(language);
-  const activeCount = experiences.filter((e) => e.current).length;
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [clickedId, setClickedId] = useState<string | null>(null);
 
@@ -41,12 +40,6 @@ export function Experience() {
           {/* Left Sticky Header Column */}
           <AnimateOnScroll>
             <div className="lg:sticky lg:top-28">
-              <p
-                className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-4"
-                style={{ color: "rgba(17,17,20,0.40)" }}
-              >
-                {t("exp.label")}
-              </p>
               <h2
                 id="experience-heading"
                 className="text-[clamp(2rem,4vw,2.75rem)] font-semibold uppercase tracking-tight leading-none mb-4"
@@ -55,34 +48,11 @@ export function Experience() {
                 {t("exp.title")}
               </h2>
               <p
-                className="text-sm leading-relaxed max-w-xs mb-6"
+                className="text-sm leading-relaxed max-w-xs"
                 style={{ color: "#4a4a52" }}
               >
                 {t("exp.subtitle")}
               </p>
-
-              {/* Active count badge with chamfered corners */}
-              {activeCount > 0 && (
-                <div
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5"
-                  style={{
-                    ...CHAMFER_SM_STYLE,
-                    background: "#ffffff",
-                    boxShadow: "inset 0 0 0 1px rgba(17,17,20,0.10)",
-                  }}
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60 bg-[#22c55e]" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22c55e]" />
-                  </span>
-                  <span
-                    className="font-mono text-[0.62rem] tracking-[0.12em] uppercase font-semibold"
-                    style={{ color: "#111114" }}
-                  >
-                    {activeCount} {language === "id" ? "AKTIF" : "ACTIVE"}
-                  </span>
-                </div>
-              )}
             </div>
           </AnimateOnScroll>
 
@@ -130,16 +100,6 @@ export function Experience() {
                       }}
                       aria-label={`${exp.role} at ${exp.company}`}
                     >
-                      {/* Left accent bar when open */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 top-0 bottom-0 w-[3px] transition-opacity duration-300"
-                        style={{
-                          background: "#111114",
-                          opacity: isOpen ? 1 : 0,
-                        }}
-                      />
-
                       <button
                         type="button"
                         onClick={() => toggleItem(exp.id)}
