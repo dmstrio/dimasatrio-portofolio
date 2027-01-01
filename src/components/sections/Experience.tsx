@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ChevronUp } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { getExperiences, type Experience as ExperienceItem } from "@/data/experience";
 import { useLanguage } from "@/context/LanguageContext";
@@ -118,59 +118,51 @@ export function Experience() {
                               type="button"
                               onClick={() => togglePin(exp.id)}
                               aria-expanded={isSelected}
-                              className="w-full h-full text-left p-5 flex flex-col justify-between gap-4 transition-colors duration-300 cursor-pointer"
+                              className="w-full h-full text-left p-5 flex items-start justify-between gap-3 transition-colors duration-300 cursor-pointer"
                               style={{
                                 ...CHAMFER_STYLE,
                                 background: isSelected ? "#f7f7f4" : "#ffffff",
                               }}
                             >
-                              <div className="flex flex-col gap-3">
-                                <div className="min-w-0">
-                                  <h3
-                                    className="font-semibold text-base tracking-tight leading-snug"
-                                    style={{ color: "#111114" }}
-                                  >
-                                    {exp.company}
-                                  </h3>
+                              <div className="min-w-0 flex-1">
+                                <h3
+                                  className="font-semibold text-base tracking-tight leading-snug"
+                                  style={{ color: "#111114" }}
+                                >
+                                  {exp.company}
+                                </h3>
+                                <p
+                                  className="text-xs mt-1 leading-snug"
+                                  style={{ color: "#52525b" }}
+                                >
+                                  {exp.role}
+                                </p>
+                                {period && (
                                   <p
-                                    className="text-xs mt-1 leading-snug"
-                                    style={{ color: "#52525b" }}
+                                    className="font-mono text-[0.62rem] mt-2 tracking-[0.03em]"
+                                    style={{ color: "#8e8e98" }}
                                   >
-                                    {exp.role}
+                                    {period}
                                   </p>
-                                  {period && (
-                                    <p
-                                      className="font-mono text-[0.62rem] mt-1.5 tracking-[0.03em]"
-                                      style={{ color: "#8e8e98" }}
-                                    >
-                                      {period}
-                                    </p>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div
-                                className="flex items-center gap-1.5 font-mono text-[0.62rem] tracking-[0.04em] pt-2"
-                                style={{
-                                  color: isSelected ? "#111114" : "#6e6e77",
-                                  fontWeight: isSelected ? 600 : 400,
-                                }}
-                              >
-                                <span>
-                                  {isPinned
-                                    ? language === "id"
-                                      ? "Sembunyikan Detail"
-                                      : "Hide Details"
-                                    : language === "id"
-                                      ? "Lihat Detail"
-                                      : "View Details"}
-                                </span>
-                                {isPinned ? (
-                                  <ChevronUp className="w-3 h-3" aria-hidden="true" />
-                                ) : (
-                                  <span aria-hidden="true">→</span>
                                 )}
                               </div>
+
+                              <span
+                                className="inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 shrink-0"
+                                style={{
+                                  border: "1px solid rgba(17,17,20,0.12)",
+                                  background: isPinned ? "#111114" : "transparent",
+                                  color: isPinned ? "#f4f4f1" : "rgba(17,17,20,0.50)",
+                                }}
+                              >
+                                <ChevronDown
+                                  className="w-3.5 h-3.5 transition-transform duration-300"
+                                  style={{
+                                    transform: isSelected ? "rotate(180deg)" : "rotate(0deg)",
+                                  }}
+                                  aria-hidden="true"
+                                />
+                              </span>
                             </button>
                           </div>
 
