@@ -10,7 +10,7 @@ export function FeaturedProjects() {
   const { language, t } = useLanguage();
   const projects = getAllProjects(language);
   const featured = projects.find((p) => p.slug === "maukemana") ?? projects.find((p) => p.featured);
-  const homeSlugs = ["litpers", "good-trouble-barber", "bs-finance"];
+  const homeSlugs = ["good-trouble-barber", "litpers"];
   const others = homeSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -169,7 +169,7 @@ export function FeaturedProjects() {
 
         {/* Secondary Projects */}
         {others.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 gap-5">
             {others.map((project, i) => (
               <AnimateOnScroll key={project.slug} delay={i * 80}>
                 <Link
