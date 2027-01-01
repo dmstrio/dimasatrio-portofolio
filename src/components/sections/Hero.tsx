@@ -141,23 +141,16 @@ export function Hero() {
               </p>
             )}
 
-            {/* Buttons: Primary Black Pill + Secondary Ghost Pill */}
-            <div className="flex flex-wrap gap-4">
+            {/* Buttons: Chamfered Primary & Secondary matching rest of site */}
+            <div className="flex flex-wrap gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase transition-all duration-300 shadow-md"
+                className="inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm hover:opacity-85"
                 style={{
+                  clipPath:
+                    "polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px)",
                   background: "#111114",
                   color: "#f4f4f1",
-                  border: "1px solid #111114",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#111114";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = "#111114";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#f4f4f1";
                 }}
               >
                 {t("hero.viewProjects")}
@@ -165,19 +158,12 @@ export function Hero() {
               <button
                 type="button"
                 onClick={openResumeModal}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase transition-all duration-300 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer hover:opacity-80"
                 style={{
-                  background: "transparent",
-                  color: "#52525b",
-                  border: "1px solid rgba(17,17,20,0.20)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "#111114";
-                  (e.currentTarget as HTMLButtonElement).style.color = "#111114";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(17,17,20,0.20)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "#52525b";
+                  clipPath:
+                    "polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px)",
+                  background: "#e5e5e0",
+                  color: "#4a4a52",
                 }}
                 aria-label="Open Resume Modal"
               >
