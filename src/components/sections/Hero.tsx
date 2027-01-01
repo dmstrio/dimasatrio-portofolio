@@ -155,21 +155,30 @@ export function Hero() {
               >
                 {t("hero.viewProjects")}
               </a>
-              <button
-                type="button"
-                onClick={openResumeModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer hover:opacity-80"
+              <div
                 style={{
                   clipPath:
                     "polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px)",
-                  background: "#e5e5e0",
-                  color: "#4a4a52",
+                  padding: "1px",
+                  background: "#111114",
                 }}
-                aria-label="Open Resume Modal"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                {t("hero.resume")}
-              </button>
+                <button
+                  type="button"
+                  onClick={openResumeModal}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer hover:bg-[#111114] hover:text-[#f4f4f1]"
+                  style={{
+                    clipPath:
+                      "polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px)",
+                    background: "#f5f5f2",
+                    color: "#111114",
+                  }}
+                  aria-label="Open Resume Modal"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  {t("hero.resume")}
+                </button>
+              </div>
             </div>
           </div>
 
