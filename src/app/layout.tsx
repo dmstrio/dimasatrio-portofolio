@@ -3,6 +3,7 @@ import {
   Inter,
   Instrument_Serif,
   JetBrains_Mono,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -32,6 +33,12 @@ const instrumentSerif = Instrument_Serif({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
@@ -104,7 +111,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} overflow-x-clip max-w-full w-full`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${plusJakartaSans.variable} overflow-x-clip max-w-full w-full`}
     >
       <body className="min-h-dvh flex flex-col font-sans antialiased overflow-x-clip max-w-full w-full" style={{ background: "#f5f5f2", color: "#111114" }}>
         <LanguageProvider>
