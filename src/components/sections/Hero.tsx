@@ -146,23 +146,6 @@ export function Hero() {
               </p>
             )}
 
-            {/* Core Tech Pills */}
-            <div className="flex flex-wrap gap-2 mb-9">
-              {highlightSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-3 py-1 rounded-full text-[0.68rem] font-mono tracking-wider uppercase transition-colors duration-200"
-                  style={{
-                    background: "#ffffff",
-                    border: "1px solid rgba(17,17,20,0.12)",
-                    color: "#52525b",
-                  }}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-
             {/* Buttons: Primary Black Pill + Secondary Ghost Pill */}
             <div className="flex flex-wrap gap-4">
               <a

@@ -99,7 +99,7 @@ export function Technologies() {
                   </div>
 
                   <ul
-                    className="flex flex-col gap-2.5 mt-auto pt-4"
+                    className="flex flex-col gap-2.5 pt-4"
                     style={{ borderTop: "1px solid rgba(17,17,20,0.08)" }}
                     role="list"
                   >
