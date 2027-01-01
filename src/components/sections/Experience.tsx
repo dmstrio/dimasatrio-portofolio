@@ -125,27 +125,6 @@ export function Experience() {
                               }}
                             >
                               <div className="flex flex-col gap-3">
-                                <div className="flex items-center justify-between gap-2">
-                                  <span
-                                    className="font-mono text-[0.6rem] tracking-[0.14em]"
-                                    style={{ color: "rgba(17,17,20,0.35)" }}
-                                  >
-                                    {String(globalIdx + 1).padStart(2, "0")}
-                                  </span>
-                                  {exp.current && (
-                                    <span
-                                      className="inline-flex items-center gap-1 font-mono text-[0.55rem] tracking-[0.1em] uppercase font-semibold"
-                                      style={{ color: "#15803d" }}
-                                    >
-                                      <span
-                                        className="w-1.5 h-1.5 rounded-full bg-[#22c55e]"
-                                        aria-hidden="true"
-                                      />
-                                      {language === "id" ? "AKTIF" : "ACTIVE"}
-                                    </span>
-                                  )}
-                                </div>
-
                                 <div className="min-w-0">
                                   <h3
                                     className="font-semibold text-base tracking-tight leading-snug"
