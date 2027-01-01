@@ -43,8 +43,8 @@ export function Experience() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <h2
               id="experience-heading"
-              className="font-serif italic text-[clamp(2.4rem,5vw,3.5rem)] font-normal tracking-tight leading-none"
-              style={{ color: "#111114" }}
+              className="italic text-[clamp(2.4rem,5vw,3.5rem)] font-bold tracking-tight leading-none"
+              style={{ color: "#111114", fontFamily: "Cambria, Georgia, serif" }}
             >
               {t("exp.title")}
             </h2>
