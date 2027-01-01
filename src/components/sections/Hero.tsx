@@ -95,15 +95,10 @@ export function Hero() {
               })}
             </div>
 
-            {/* Location + Availability Dot */}
+            {/* Location */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
               <span className="font-mono text-[0.62rem] sm:text-[0.65rem] tracking-[0.22em] sm:tracking-[0.28em] uppercase" style={{ color: "#71717a" }}>
                 {siteConfig.location}
-              </span>
-              <span className="w-1 h-1 rounded-full" style={{ background: "rgba(17,17,20,0.20)" }} aria-hidden="true" />
-              <span className="flex items-center gap-2 font-mono text-[0.6rem] sm:text-[0.62rem] tracking-[0.14em] uppercase" style={{ color: "#52525b" }}>
-                <AvailabilityDot />
-                {t("hero.available")}
               </span>
             </div>
 
@@ -249,7 +244,6 @@ export function Hero() {
                 >
                   <div>
                     <p className="text-xs font-semibold leading-none text-white tracking-wide">@dmstrio</p>
-                    <p className="mt-1 text-[0.7rem] leading-none text-white/60">{t("hero.available")}!</p>
                   </div>
                   <span
                     className="h-2.5 w-2.5 rounded-full shrink-0"
