@@ -44,13 +44,13 @@ export function Experience() {
             <h2
               id="experience-heading"
               className="text-[clamp(2rem,4.5vw,3rem)] font-semibold uppercase tracking-tight leading-none"
-              style={{ color: "#111114" }}
+              style={{ color: "#111114", fontFamily: '"Calibra", "Calibri", sans-serif' }}
             >
               {t("exp.title")}
             </h2>
             <p
-              className="text-sm sm:max-w-xs sm:text-right leading-relaxed"
-              style={{ color: "#4a4a52" }}
+              className="text-sm sm:max-w-xs leading-relaxed text-justify"
+              style={{ color: "#4a4a52", fontFamily: '"Plus Jakarta Sans", sans-serif' }}
             >
               {t("exp.subtitle")}
             </p>
