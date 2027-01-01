@@ -210,50 +210,51 @@ export function Education() {
                             </ul>
                           )}
 
-                          {/* Actions: View Transcript Modal & Direct Download */}
-                          <div
-                            className="flex flex-wrap items-center gap-3 pt-4"
-                            style={{ borderTop: "1px solid rgba(17,17,20,0.08)" }}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => setShowTranscript(true)}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm cursor-pointer"
-                              style={{
-                                ...CHAMFER_SM_STYLE,
-                                background: "#111114",
-                                color: "#f4f4f1",
-                              }}
-                            >
-                              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>
-                                {language === "id"
-                                  ? "Lihat Transkrip Nilai"
-                                  : "View Academic Transcript"}
-                              </span>
-                            </button>
-
-                            <a
-                              href="/transkrip-nilai-dimas-satrio.pdf"
-                              download="Transkrip-Nilai-Dimas-Satrio-Nugroho.pdf"
-                              className="inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer"
-                              style={{
-                                ...CHAMFER_SM_STYLE,
-                                background: "#edede9",
-                                color: "#4a4a52",
-                              }}
-                              title={
-                                language === "id"
-                                  ? "Unduh file PDF transkrip"
-                                  : "Download transcript PDF"
-                              }
-                            >
-                              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>{language === "id" ? "Unduh PDF" : "Download PDF"}</span>
-                            </a>
-                          </div>
                         </div>
                       </div>
+                    </div>
+
+                    {/* Actions: Always visible outside accordion */}
+                    <div
+                      className="flex flex-wrap items-center gap-3 px-6 sm:px-8 pb-6 sm:pb-8 pt-4"
+                      style={{ borderTop: "1px solid rgba(17,17,20,0.08)" }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setShowTranscript(true)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm cursor-pointer"
+                        style={{
+                          ...CHAMFER_SM_STYLE,
+                          background: "#111114",
+                          color: "#f4f4f1",
+                        }}
+                      >
+                        <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>
+                          {language === "id"
+                            ? "Lihat Transkrip Nilai"
+                            : "View Academic Transcript"}
+                        </span>
+                      </button>
+
+                      <a
+                        href="/transkrip-nilai-dimas-satrio.pdf"
+                        download="Transkrip-Nilai-Dimas-Satrio-Nugroho.pdf"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer"
+                        style={{
+                          ...CHAMFER_SM_STYLE,
+                          background: "#edede9",
+                          color: "#4a4a52",
+                        }}
+                        title={
+                          language === "id"
+                            ? "Unduh file PDF transkrip"
+                            : "Download transcript PDF"
+                        }
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{language === "id" ? "Unduh PDF" : "Download PDF"}</span>
+                      </a>
                     </div>
                   </article>
                 </div>
