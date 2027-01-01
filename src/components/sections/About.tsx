@@ -71,7 +71,7 @@ export function About() {
 
       {/* Statement & Content — Balanced vertical padding */}
       <div className="section-container pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 relative z-10">
-        
+
         {/* Main Statement — Two-line editorial headline */}
         <AnimateOnScroll delay={50} direction="up">
           <h2
@@ -88,12 +88,12 @@ export function About() {
                 fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               }}
             >
-              <span className="font-bold" style={{ color: "#f4f4f1" }}>
+              <span className="font-bold" style={{ color: "#aeb8b0" }}>
                 {language === "id" ? "Saya mengembangkan " : "I build "}
               </span>
               <span
                 className="italic font-bold"
-                style={{ color: "#aeb8b0", fontFamily: "Cambria, Georgia, serif" }}
+                style={{ color: "#f4f4f1", fontFamily: "Cambria, Georgia, serif" }}
               >
                 {language === "id" ? "aplikasi web" : "web applications"}
               </span>
@@ -104,12 +104,12 @@ export function About() {
                 fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               }}
             >
-              <span className="font-bold" style={{ color: "#f4f4f1" }}>
+              <span className="font-bold" style={{ color: "#aeb8b0" }}>
                 {language === "id" ? "untuk " : "for "}
               </span>
               <span
                 className="italic font-bold"
-                style={{ color: "#aeb8b0", fontFamily: "Cambria, Georgia, serif" }}
+                style={{ color: "#f4f4f1", fontFamily: "Cambria, Georgia, serif" }}
               >
                 {language === "id" ? "masalah bisnis nyata." : "real business problems."}
               </span>
