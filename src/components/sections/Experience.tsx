@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { getExperiences } from "@/data/experience";
 import { useLanguage } from "@/context/LanguageContext";
@@ -8,6 +9,12 @@ import { useLanguage } from "@/context/LanguageContext";
 export function Experience() {
   const { language, t } = useLanguage();
   const experiences = getExperiences(language);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [clickedId, setClickedId] = useState<string | null>(null);
+
+  const toggleItem = (id: string) => {
+    setClickedId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section
@@ -20,7 +27,7 @@ export function Experience() {
     >
       <div className="section-container section-padding">
         <AnimateOnScroll>
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
             <div>
               <p
                 className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-4"
@@ -42,47 +49,68 @@ export function Experience() {
           </div>
         </AnimateOnScroll>
 
-        <div className="flex flex-col gap-5">
-          {experiences.map((exp, i) => (
-            <AnimateOnScroll key={exp.id} delay={i * 100}>
-              {/* card-hover-light CSS class handles hover box-shadow + border */}
-              <article
-                className="group card-hover-light grid sm:grid-cols-[auto_1fr] gap-5 sm:gap-10 p-5 sm:p-8 lg:p-10 rounded-2xl"
-                style={{
-                  background: "#ffffff",
-                  border: "1px solid rgba(17,17,20,0.08)",
-                }}
-                aria-label={`${exp.role} at ${exp.company}`}
-              >
-                {/* Index */}
-                <div className="shrink-0 pt-0.5">
-                  <span
-                    className="font-mono text-[0.62rem] tracking-[0.14em]"
-                    style={{ color: "rgba(17,17,20,0.30)" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
+        <div className="flex flex-col gap-3">
+          {experiences.map((exp, i) => {
+            const isOpen = hoveredId === exp.id || clickedId === exp.id;
+            const period =
+              exp.startDate !== "—" ? `${exp.startDate} – ${exp.endDate}` : "";
 
-                {/* Content */}
-                <div className="flex flex-col gap-6">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                    <div>
+            return (
+              <AnimateOnScroll key={exp.id} delay={i * 60}>
+                <article
+                  className="card-hover-light rounded-2xl overflow-hidden transition-all duration-300"
+                  style={{
+                    background: "#ffffff",
+                    border: isOpen
+                      ? "1px solid rgba(17,17,20,0.18)"
+                      : "1px solid rgba(17,17,20,0.08)",
+                  }}
+                  onMouseEnter={() => {
+                    if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                      setHoveredId(exp.id);
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                      setHoveredId((prev) => (prev === exp.id ? null : prev));
+                    }
+                  }}
+                  aria-label={`${exp.role} at ${exp.company}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(exp.id)}
+                    aria-expanded={isOpen}
+                    className="w-full text-left flex items-center justify-between gap-4 px-5 sm:px-7 py-5 sm:py-6 cursor-pointer"
+                  >
+                    <div className="min-w-0">
                       <h3
-                        className="font-semibold text-xl tracking-tight leading-tight mb-1"
+                        className="font-semibold text-base sm:text-lg tracking-tight leading-snug"
                         style={{ color: "#111114" }}
                       >
-                        {exp.role}
+                        {exp.company}
                       </h3>
-                      <p className="text-sm flex flex-wrap items-center gap-1.5" style={{ color: "#4a4a52" }}>
-                        <span className="font-medium" style={{ color: "#111114" }}>{exp.company}</span>{" "}
-                        <span style={{ color: "rgba(17,17,20,0.25)" }}>—</span>{" "}
-                        <span className="text-xs font-mono tracking-wide" style={{ color: "#8e8e98" }}>
-                          {exp.type}
-                        </span>
+                      <p
+                        className="text-xs sm:text-sm mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1"
+                        style={{ color: "#4a4a52" }}
+                      >
+                        <span>{exp.role}</span>
+                        {period && (
+                          <>
+                            <span style={{ color: "rgba(17,17,20,0.28)" }}>·</span>
+                            <span
+                              style={{
+                                color: exp.current ? "#111114" : "#8e8e98",
+                                fontWeight: exp.current ? 500 : 400,
+                              }}
+                            >
+                              {period}
+                            </span>
+                          </>
+                        )}
                         {exp.current && (
                           <span
-                            className="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[0.55rem] tracking-[0.1em] uppercase font-semibold"
+                            className="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[0.55rem] tracking-[0.1em] uppercase font-semibold"
                             style={{
                               background: "rgba(34, 197, 94, 0.10)",
                               color: "#15803d",
@@ -98,86 +126,108 @@ export function Experience() {
                         )}
                       </p>
                     </div>
-                    <div className="flex flex-col sm:items-end gap-1 shrink-0">
-                      {exp.startDate !== "—" && (
-                        <span
-                          className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] tracking-[0.1em]"
-                          style={{
-                            color: exp.current ? "#111114" : "#8e8e98",
-                            fontWeight: exp.current ? 600 : 400,
-                          }}
+                    <ChevronDown
+                      className="w-4 h-4 shrink-0 transition-transform duration-300"
+                      style={{
+                        color: "rgba(17,17,20,0.45)",
+                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                      }}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {/* Smooth Accordion Body */}
+                  <div
+                    className="grid transition-[grid-template-rows,opacity] duration-300 ease-out"
+                    style={{
+                      gridTemplateRows: isOpen ? "1fr" : "0fr",
+                      opacity: isOpen ? 1 : 0,
+                    }}
+                  >
+                    <div className="overflow-hidden">
+                      <div
+                        className="px-5 sm:px-7 pb-6 pt-5 flex flex-col gap-5"
+                        style={{ borderTop: "1px solid rgba(17,17,20,0.06)" }}
+                      >
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6rem] tracking-[0.08em] uppercase" style={{ color: "#8e8e98" }}>
+                          <span>{exp.type}</span>
+                          <span style={{ color: "rgba(17,17,20,0.2)" }}>·</span>
+                          <span>{exp.location}</span>
+                        </div>
+
+                        <p
+                          className="text-sm sm:text-base leading-relaxed text-justify"
+                          style={{ color: "#4a4a52" }}
                         >
-                          {exp.startDate} – {exp.endDate}
-                        </span>
-                      )}
-                      <span className="font-mono text-[0.6rem] tracking-[0.08em]" style={{ color: "rgba(17,17,20,0.35)" }}>
-                        {exp.location}
-                      </span>
+                          {exp.summary}
+                        </p>
+
+                        {exp.responsibilities.length > 0 && (
+                          <ul className="flex flex-col gap-2" role="list">
+                            {exp.responsibilities.map((r, ri) => (
+                              <li
+                                key={ri}
+                                className="flex items-start gap-2.5 text-sm"
+                                style={{ color: "#6e6e77" }}
+                              >
+                                <span
+                                  className="mt-1 shrink-0 text-[0.55rem]"
+                                  style={{ color: "#aeb8b0" }}
+                                  aria-hidden="true"
+                                >
+                                  ✦
+                                </span>
+                                <span>{r}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {exp.technologies.length > 0 && (
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {exp.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="inline-flex px-2.5 py-1 rounded-full font-mono text-[0.58rem] tracking-[0.06em]"
+                                style={{
+                                  background: "#f5f5f2",
+                                  border: "1px solid rgba(17,17,20,0.10)",
+                                  color: "#8e8e98",
+                                }}
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {exp.website && (
+                          <div className="pt-1">
+                            <a
+                              href={exp.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group/link inline-flex items-center gap-1.5 text-xs font-medium transition-opacity duration-200 hover:opacity-75"
+                              style={{ color: "#111114" }}
+                              aria-label={`Visit output website for ${exp.company}`}
+                            >
+                              <span>
+                                {exp.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                              </span>
+                              <ArrowUpRight
+                                className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
-
-                  <p className="text-sm sm:text-base leading-relaxed max-w-3xl text-justify" style={{ color: "#4a4a52" }}>
-                    {exp.summary}
-                  </p>
-
-                  {exp.responsibilities.length > 0 && (
-                    <ul className="flex flex-col gap-2.5" role="list">
-                      {exp.responsibilities.map((r, ri) => (
-                        <li key={ri} className="flex items-start gap-3 text-sm" style={{ color: "#8e8e98" }}>
-                          <span className="mt-1 shrink-0 text-[0.55rem]" style={{ color: "#aeb8b0" }} aria-hidden="true">✦</span>
-                          <span>{r}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {exp.technologies.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2" style={{ borderTop: "1px solid rgba(17,17,20,0.06)" }}>
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="inline-flex px-2.5 py-1 rounded-full font-mono text-[0.58rem] tracking-[0.06em]"
-                          style={{
-                            background: "#f5f5f2",
-                            border: "1px solid rgba(17,17,20,0.10)",
-                            color: "#8e8e98",
-                          }}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {exp.website && (
-                    <div className="pt-2">
-                      <a
-                        href={exp.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/link inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono tracking-wide font-medium transition-all duration-200 border"
-                        style={{
-                          background: "#111114",
-                          color: "#f4f4f1",
-                          borderColor: "#111114",
-                        }}
-                        aria-label={`Visit output website for ${exp.company}`}
-                      >
-                        <span>
-                          {language === "id" ? "Output Web:" : "Live Output:"}{" "}
-                          {exp.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                        </span>
-                        <ArrowUpRight
-                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </article>
-            </AnimateOnScroll>
-          ))}
+                </article>
+              </AnimateOnScroll>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -20,6 +20,36 @@ export type Experience = {
 
 export const rawExperiences: Experience[] = [
   {
+    id: "it-administrator-ashley-hotel-group",
+    role: "IT Administrator",
+    roleId: "IT Administrator",
+    company: "Ashley Hotel Group",
+    type: "Full-time",
+    typeId: "Penuh Waktu",
+    location: "Jakarta, Indonesia",
+    locationId: "Jakarta, Indonesia",
+    startDate: "2026",
+    endDate: "Present",
+    current: true,
+    summary:
+      "Serving as IT Administrator at Ashley Hotel Group, managing and supporting IT infrastructure, systems, and daily technical operations across 12 Ashley hotel properties throughout Indonesia to ensure high availability, security, and seamless hospitality service.",
+    summaryId:
+      "Menjabat sebagai IT Administrator di Ashley Hotel Group, mengelola dan mendukung infrastruktur IT, sistem operasional, serta kebutuhan teknis harian untuk 12 properti hotel Ashley di seluruh Indonesia guna memastikan ketersediaan tinggi, keamanan, dan kelancaran layanan perhotelan.",
+    responsibilities: [
+      "Manage and monitor IT infrastructure, networks, and daily technical operations across 12 Ashley hotel properties in Indonesia",
+      "Administer user accounts, system access, hardware/software assets, and hospitality operational applications",
+      "Troubleshoot escalated network, server, workstation, and property system issues promptly to minimize downtime",
+      "Coordinate with property teams and vendors on IT maintenance, security standards, and infrastructure upgrades",
+    ],
+    responsibilitiesId: [
+      "Mengelola dan memantau infrastruktur IT, jaringan, serta operasional teknis harian di 12 properti hotel Ashley di Indonesia",
+      "Mengadministrasikan akun pengguna, hak akses sistem, aset perangkat keras/lunak, serta aplikasi operasional hotel",
+      "Menangani troubleshooting eskalasi masalah jaringan, server, workstation, dan sistem properti secara cepat untuk meminimalkan downtime",
+      "Berkoordinasi dengan tim properti dan vendor terkait pemeliharaan IT, standar keamanan, dan peningkatan infrastruktur",
+    ],
+    technologies: ["IT Infrastructure", "Networking", "System Administration", "Helpdesk", "Security", "Multi-Property Support"],
+  },
+  {
     id: "freelance-web-mobile-developer",
     role: "Freelance Web & Mobile Developer",
     roleId: "Freelance Web & Mobile Developer",
