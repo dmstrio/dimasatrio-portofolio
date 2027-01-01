@@ -72,34 +72,48 @@ export function About() {
       {/* Statement & Content — Balanced vertical padding */}
       <div className="section-container pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 relative z-10">
         
-        {/* Main Statement — Plus Jakarta Sans + Cambria italic emphasis */}
+        {/* Main Statement — Two-line editorial headline */}
         <AnimateOnScroll delay={50} direction="up">
           <h2
-            className="text-[clamp(1.75rem,3.8vw,3.2rem)] leading-[1.18] tracking-tight mb-12 max-w-4xl"
+            className="text-[clamp(1.85rem,4vw,3.35rem)] leading-[1.14] tracking-tight mb-12 max-w-4xl"
             aria-label={
               language === "id"
-                ? "Saya mengembangkan aplikasi web yang menyelesaikan masalah bisnis nyata."
-                : "I develop web applications that solve real business problems."
+                ? "Saya mengembangkan aplikasi web untuk masalah bisnis nyata."
+                : "I build web applications that solve real business problems."
             }
           >
-            {statement.map((group, gi) => (
-              <span key={gi}>
-                <span
-                  className="transition-colors duration-500"
-                  style={{
-                    color: group.emphasis ? "#f4f4f1" : "rgba(244,244,241,0.42)",
-                    fontWeight: group.emphasis ? 700 : 400,
-                    fontStyle: group.emphasis ? "italic" : "normal",
-                    fontFamily: group.emphasis
-                      ? "Cambria, Georgia, serif"
-                      : "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-                  }}
-                >
-                  {group.words.join(" ")}
-                </span>
-                {gi < statement.length - 1 ? " " : ""}
+            <span
+              className="block"
+              style={{
+                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
+              }}
+            >
+              <span className="font-bold" style={{ color: "#f4f4f1" }}>
+                {language === "id" ? "Saya mengembangkan " : "I build "}
               </span>
-            ))}
+              <span
+                className="italic font-bold"
+                style={{ color: "#aeb8b0", fontFamily: "Cambria, Georgia, serif" }}
+              >
+                {language === "id" ? "aplikasi web" : "web applications"}
+              </span>
+            </span>
+            <span
+              className="block mt-1"
+              style={{
+                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
+              }}
+            >
+              <span className="font-bold" style={{ color: "#f4f4f1" }}>
+                {language === "id" ? "untuk " : "for "}
+              </span>
+              <span
+                className="italic font-bold"
+                style={{ color: "#aeb8b0", fontFamily: "Cambria, Georgia, serif" }}
+              >
+                {language === "id" ? "masalah bisnis nyata." : "real business problems."}
+              </span>
+            </span>
           </h2>
         </AnimateOnScroll>
 
