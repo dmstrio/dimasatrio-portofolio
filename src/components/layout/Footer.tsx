@@ -110,62 +110,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Footer Bar */}
-      <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <div className="section-container py-4 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          {/* Left */}
-          <div className="flex items-center gap-5">
-            <span
-              className="font-mono text-[0.6rem] tracking-[0.14em] uppercase"
-              style={{ color: "rgba(244,244,241,0.30)" }}
-            >
-              Dimas Satrio Nugroho
-            </span>
-            <span style={{ color: "rgba(244,244,241,0.12)" }} aria-hidden="true">/</span>
-            <LocalClock />
-          </div>
-
-          {/* Center */}
-          <p
-            className="font-mono text-[0.6rem] tracking-[0.1em] uppercase"
-            style={{ color: "rgba(244,244,241,0.25)" }}
-          >
-            {language === "id"
-              ? `© ${new Date().getFullYear()} — Hak cipta dilindungi`
-              : `© ${new Date().getFullYear()} — All rights reserved`}
-          </p>
-
-          {/* Right — Social icons with CSS class hover */}
-          <div className="flex items-center gap-5">
-            <a
-              href={siteConfig.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="footer-social"
-            >
-              <GithubIcon className="w-4 h-4" aria-hidden="true" />
-            </a>
-            <a
-              href={siteConfig.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="footer-social"
-            >
-              <LinkedinIcon className="w-4 h-4" aria-hidden="true" />
-            </a>
-            <a
-              href={siteConfig.socials.email}
-              aria-label="Email"
-              className="footer-social p-1.5 inline-flex items-center justify-center cursor-pointer"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
     </footer>
   );
 }
