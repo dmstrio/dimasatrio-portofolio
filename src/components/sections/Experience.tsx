@@ -116,7 +116,7 @@ export function Experience() {
                     </div>
                   </div>
 
-                  <p className="text-sm sm:text-base leading-relaxed max-w-3xl" style={{ color: "#4a4a52" }}>
+                  <p className="text-sm sm:text-base leading-relaxed max-w-3xl text-justify" style={{ color: "#4a4a52" }}>
                     {exp.summary}
                   </p>
 

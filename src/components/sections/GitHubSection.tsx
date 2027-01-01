@@ -34,7 +34,7 @@ export function GitHubSection() {
               >
                 GitHub
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed max-w-lg mb-8" style={{ color: "#4a4a52" }}>
+              <p className="text-sm sm:text-base leading-relaxed max-w-lg mb-8 text-justify" style={{ color: "#4a4a52" }}>
                 Most of my project work lives in private repositories. You can explore my public repositories and development activity on GitHub.
               </p>
               {/* CTA — near-black pill, CSS hover class */}

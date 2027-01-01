@@ -132,13 +132,13 @@ export function Hero() {
 
             {/* Detailed Explanation / Tagline */}
             {language === "id" ? (
-              <p className="text-base sm:text-lg leading-relaxed max-w-xl mb-8" style={{ color: "#52525b" }}>
+              <p className="text-base sm:text-lg leading-relaxed max-w-xl mb-8 text-justify" style={{ color: "#52525b" }}>
                 Merancang dan mengembangkan aplikasi web yang andal serta sistem manajemen operasional menggunakan{" "}
                 <span style={{ color: "#111114" }} className="font-semibold">Laravel</span>,{" "}
                 <span style={{ color: "#111114" }} className="font-semibold">PHP</span>, dan arsitektur data yang bersih.
               </p>
             ) : (
-              <p className="text-base sm:text-lg leading-relaxed max-w-xl mb-8" style={{ color: "#52525b" }}>
+              <p className="text-base sm:text-lg leading-relaxed max-w-xl mb-8 text-justify" style={{ color: "#52525b" }}>
                 Designing and developing robust, reliable web applications and
                 operational management systems using{" "}
                 <span style={{ color: "#111114" }} className="font-semibold">Laravel</span>,{" "}

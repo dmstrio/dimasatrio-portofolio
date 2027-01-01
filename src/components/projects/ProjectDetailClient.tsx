@@ -129,7 +129,7 @@ export function ProjectDetailClient({ slug }: Props) {
                 <h2 id="overview-heading" className="sr-only">
                   {language === "id" ? "Ringkasan Proyek" : "Project Overview"}
                 </h2>
-                <p className="text-foreground-muted text-base sm:text-lg leading-relaxed">
+                <p className="text-foreground-muted text-base sm:text-lg leading-relaxed text-justify">
                   {project.description}
                 </p>
               </section>
@@ -144,7 +144,7 @@ export function ProjectDetailClient({ slug }: Props) {
                 <h2 id="problem-heading" className="text-foreground font-semibold text-xl sm:text-2xl tracking-tight mb-4">
                   {language === "id" ? "Tantangan" : "The Challenge"}
                 </h2>
-                <p className="text-foreground-muted text-base leading-relaxed">
+                <p className="text-foreground-muted text-base leading-relaxed text-justify">
                   {project.problem}
                 </p>
               </section>
@@ -159,7 +159,7 @@ export function ProjectDetailClient({ slug }: Props) {
                 <h2 id="solution-heading" className="text-foreground font-semibold text-xl sm:text-2xl tracking-tight mb-4">
                   {language === "id" ? "Pendekatan Rekayasa" : "Engineering Approach"}
                 </h2>
-                <p className="text-foreground-muted text-base leading-relaxed">
+                <p className="text-foreground-muted text-base leading-relaxed text-justify">
                   {project.solution}
                 </p>
               </section>
@@ -229,7 +229,7 @@ export function ProjectDetailClient({ slug }: Props) {
                   <h2 id="challenges-heading" className="text-foreground font-semibold text-xl sm:text-2xl tracking-tight mb-4">
                     {language === "id" ? "Tantangan & Solusi" : "What Was Difficult"}
                   </h2>
-                  <p className="text-foreground-muted text-base leading-relaxed">
+                  <p className="text-foreground-muted text-base leading-relaxed text-justify">
                     {project.challenges}
                   </p>
                 </section>
@@ -246,7 +246,7 @@ export function ProjectDetailClient({ slug }: Props) {
                   <h2 id="outcome-heading" className="text-foreground font-semibold text-xl sm:text-2xl tracking-tight mb-4">
                     {language === "id" ? "Hasil yang Dicapai" : "What Was Delivered"}
                   </h2>
-                  <p className="text-foreground-muted text-base leading-relaxed">
+                  <p className="text-foreground-muted text-base leading-relaxed text-justify">
                     {project.outcome}
                   </p>
                 </section>

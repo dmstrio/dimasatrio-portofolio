@@ -111,7 +111,7 @@ export function About() {
                   {`0${i + 1} / ${language === "id" ? "Perspektif" : "Perspective"}`}
                 </span>
                 <p
-                  className="text-sm sm:text-base leading-relaxed"
+                  className="text-sm sm:text-base leading-relaxed text-justify"
                   style={{ color: "rgba(244,244,241,0.58)" }}
                 >
                   {para}

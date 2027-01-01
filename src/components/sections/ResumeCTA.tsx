@@ -50,7 +50,7 @@ export function ResumeCTA() {
                 <h2 className="font-semibold text-xl sm:text-2xl tracking-tight leading-tight" style={{ color: "#111114" }}>
                   {language === "id" ? "Resume & Curriculum Vitae" : "Resume & Curriculum Vitae"}
                 </h2>
-                <p className="text-sm mt-1 leading-relaxed max-w-lg" style={{ color: "#4a4a52" }}>
+                <p className="text-sm mt-1 leading-relaxed max-w-lg text-justify" style={{ color: "#4a4a52" }}>
                   {language === "id"
                     ? "Ringkasan lengkap kualifikasi profesional, pengalaman pengembangan aplikasi web & mobile, keahlian teknis, dan riwayat akademik."
                     : "A complete overview of my professional experience, engineering capabilities, and academic foundation."}

@@ -116,7 +116,7 @@ export function FeaturedProjects() {
                     ))}
                   </div>
 
-                  <p className="text-sm sm:text-base leading-relaxed max-w-xl" style={{ color: "rgba(244,244,241,0.58)" }}>
+                  <p className="text-sm sm:text-base leading-relaxed max-w-xl text-justify" style={{ color: "rgba(244,244,241,0.58)" }}>
                     {featured.summary}
                   </p>
 
@@ -199,7 +199,7 @@ export function FeaturedProjects() {
                     </p>
                   </div>
 
-                  <p className="text-sm leading-relaxed flex-1" style={{ color: "rgba(244,244,241,0.55)" }}>
+                  <p className="text-sm leading-relaxed flex-1 text-justify" style={{ color: "rgba(244,244,241,0.55)" }}>
                     {project.summary}
                   </p>
 

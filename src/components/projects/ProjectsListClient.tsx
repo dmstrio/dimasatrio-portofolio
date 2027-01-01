@@ -29,7 +29,7 @@ export function ProjectsListClient() {
           <h1 className="text-[clamp(2.6rem,6vw,5.2rem)] font-semibold uppercase tracking-tight leading-none text-foreground mb-6">
             {language === "id" ? "Semua Proyek" : "All Projects"}
           </h1>
-          <p className="text-foreground-muted text-base sm:text-lg leading-relaxed max-w-xl">
+          <p className="text-foreground-muted text-base sm:text-lg leading-relaxed text-justify max-w-xl">
             {language === "id"
               ? "Koleksi sistem web dan aplikasi yang dibangun untuk kebutuhan bisnis serta operasional nyata."
               : "Selected web systems and applications built for real-world business and operational requirements."}
@@ -75,7 +75,7 @@ export function ProjectsListClient() {
                 </div>
 
                 {/* Summary */}
-                <p className="text-foreground-muted text-sm leading-relaxed flex-1">
+                <p className="text-foreground-muted text-sm leading-relaxed flex-1 text-justify">
                   {project.summary}
                 </p>
 
