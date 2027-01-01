@@ -66,29 +66,29 @@ export function Technologies() {
           </div>
         </AnimateOnScroll>
 
-        {/* 4-column chamfered boxes */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-          {categories.map((category, ci) => {
-            const catSkills = skills.filter((s) => s.category === category);
-            const displayCat = language === "id" ? (categoryLabelsId[category] || category) : category;
+        {/* Single unified chamfered box with 4 columns */}
+        <div
+          style={{
+            ...CHAMFER_STYLE,
+            padding: "1px",
+            background: "rgba(17,17,20,0.12)",
+          }}
+        >
+          <div
+            className="grid sm:grid-cols-2 lg:grid-cols-4 overflow-hidden"
+            style={{
+              ...CHAMFER_STYLE,
+              gap: "1px",
+              background: "rgba(17,17,20,0.08)",
+            }}
+          >
+            {categories.map((category, ci) => {
+              const catSkills = skills.filter((s) => s.category === category);
+              const displayCat = language === "id" ? (categoryLabelsId[category] || category) : category;
 
-            return (
-              <AnimateOnScroll key={category} delay={ci * 80}>
-                <div
-                  className="h-full transition-colors duration-300"
-                  style={{
-                    ...CHAMFER_STYLE,
-                    padding: "1px",
-                    background: "rgba(17,17,20,0.12)",
-                  }}
-                >
-                  <div
-                    className="tech-cell p-6 sm:p-7 h-full flex flex-col gap-6"
-                    style={{
-                      ...CHAMFER_STYLE,
-                      background: "#ffffff",
-                    }}
-                  >
+              return (
+                <AnimateOnScroll key={category} delay={ci * 80}>
+                  <div className="tech-cell p-7 sm:p-8 h-full flex flex-col gap-6">
                   <div>
                     <p
                       className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-2"
@@ -138,12 +138,12 @@ export function Technologies() {
                         )}
                       </li>
                     ))}
-                  </ul>
+                    </ul>
                   </div>
-                </div>
-              </AnimateOnScroll>
-            );
-          })}
+                </AnimateOnScroll>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
