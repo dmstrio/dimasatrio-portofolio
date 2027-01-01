@@ -89,14 +89,8 @@ export function Technologies() {
               return (
                 <AnimateOnScroll key={category} delay={ci * 80}>
                   <div className="tech-cell p-7 sm:p-8 h-full flex flex-col gap-6">
-                  <div>
-                    <p
-                      className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-2"
-                      style={{ color: "rgba(17,17,20,0.35)" }}
-                    >
-                      {`0${ci + 1}`}
-                    </p>
-                    <h3
+                    <div>
+                      <h3
                       className="font-semibold text-lg tracking-tight"
                       style={{ color: "#111114" }}
                     >
