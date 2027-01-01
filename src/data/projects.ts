@@ -33,6 +33,203 @@ export type Project = {
 
 export const rawProjects: Project[] = [
   {
+    slug: "maukemana",
+    title: "MauKeMana",
+    category: "Web Application · Location Discovery & Interactive Map",
+    categoryId: "Aplikasi Web · Pencarian Tempat & Peta Interaktif",
+    role: "Full-Stack / Frontend Developer",
+    roleId: "Full-Stack / Frontend Developer",
+    year: "2026",
+    status: "completed",
+    featured: true,
+    summary:
+      "A free, zero-login static web application that discovers the top 5 best places and all nearby spots worldwide using interactive MapLibre maps, OpenStreetMap data, and Wikimedia imagery.",
+    summaryId:
+      "Aplikasi web statis gratis tanpa login dan API key untuk menemukan 5 tempat terbaik serta semua tempat terdekat di seluruh dunia dengan peta interaktif MapLibre, data OpenStreetMap, dan foto Wikimedia.",
+    description:
+      "MauKeMana is a fast, static web application built with Astro, Tailwind CSS v4, TypeScript, and MapLibre GL JS. Through a clean 3-step workflow, users can pick any location worldwide (via GPS, Photon autocomplete, popular city chips, or clicking directly on the map), filter by category and live radius (1–50 km), and explore ranked top recommendations alongside nearby places with direct Google Maps links.",
+    descriptionId:
+      "MauKeMana adalah aplikasi web statis cepat yang dibangun dengan Astro, Tailwind CSS v4, TypeScript, dan MapLibre GL JS. Melalui alur 3 langkah yang bersih, pengguna dapat memilih lokasi di seluruh dunia (GPS, autocomplete Photon, chip kota populer, atau klik langsung di peta), memilih kategori & radius live (1–50 km), lalu melihat rekomendasi 5 tempat terbaik beserta daftar tempat terdekat dengan tautan langsung ke Google Maps.",
+    problem:
+      "Finding curated nearby places usually requires account logins, paid map API keys, or navigating cluttered review platforms that slow down quick local discovery.",
+    problemId:
+      "Mencari rekomendasi tempat terdekat biasanya membutuhkan login akun, API key peta berbayar, atau antarmuka platform ulasan yang padat dan lambat untuk eksplorasi cepat.",
+    solution:
+      "Built a fully static 3-step discovery app combining Photon geocoding/reverse geocoding, Overpass API (OpenStreetMap) with multi-server failover, OpenFreeMap vector tiles via MapLibre GL JS, and Wikipedia/Wikimedia Commons photos—all without a database or API key.",
+    solutionId:
+      "Membangun aplikasi penemuan tempat statis 3 langkah yang menggabungkan geocoding Photon, Overpass API (OpenStreetMap) dengan failover beberapa server, peta OpenFreeMap via MapLibre GL JS, serta foto Wikipedia/Wikimedia Commons tanpa database atau API key.",
+    features: [
+      "Split-screen interactive map with GPS auto-detection and reverse geocoding",
+      "Global location search with Photon autocomplete and popular city preview chips",
+      "6 place categories with live radius circle preview (1 km to 50 km)",
+      "Optional keyword search for targeted place discovery",
+      "Top 5 Best Places ranking with 'Search Again' pagination",
+      "Full nearby list sorted by distance with instant name filtering",
+      "Real place photography from Wikipedia & Wikimedia Commons with clean icon fallbacks",
+      "Direct Google Maps deep links zoomed to exact coordinates",
+    ],
+    featuresId: [
+      "Peta interaktif split-screen dengan deteksi GPS otomatis & reverse geocoding",
+      "Pencarian lokasi global dengan autocomplete Photon & pratinjau kota populer",
+      "6 kategori tempat dengan lingkaran radius live (1 km hingga 50 km)",
+      "Filter kata kunci opsional untuk pencarian tempat lebih spesifik",
+      "Peringkat Top 5 Terbaik di Sekitarmu dengan tombol Cari Lagi",
+      "Daftar semua tempat terdekat terurut jarak dengan filter nama instan",
+      "Foto tempat asli dari Wikipedia & Wikimedia Commons dengan ikon fallback",
+      "Tautan langsung Google Maps ke koordinat cabang terdekat",
+    ],
+    techStack: ["Astro", "Tailwind CSS", "TypeScript", "MapLibre GL JS", "OpenStreetMap", "Lucide"],
+    developmentProcess: [
+      "UX flow design for a streamlined 3-step discovery experience",
+      "Interactive MapLibre GL JS & OpenFreeMap integration",
+      "Photon geocoding and Overpass API query builder with failover",
+      "Ranking algorithm based on public metadata completeness and distance",
+      "Wikimedia Commons / Wikipedia photo lookup and fallback UI",
+      "Static production build and performance optimization",
+    ],
+    challenges:
+      "Handling public Overpass API rate limits and latency reliably while keeping map interactions and radius previews responsive on client devices.",
+    challengesId:
+      "Menangani batas laju (rate limit) dan latensi Overpass API publik secara handal sembari menjaga interaksi peta dan pratinjau radius tetap responsif.",
+    outcome:
+      "Delivered a lightweight, zero-backend location discovery app that works globally without requiring user accounts or paid API quotas.",
+    outcomeId:
+      "Menghadirkan aplikasi pencarian tempat yang ringan tanpa backend, dapat digunakan di seluruh dunia tanpa akun maupun kuota API berbayar.",
+    images: [],
+    github: null,
+    liveUrl: null,
+    tags: ["Astro", "TypeScript", "MapLibre GL", "Tailwind CSS", "OpenStreetMap"],
+  },
+  {
+    slug: "good-trouble-barber",
+    title: "Good Trouble Barber",
+    category: "Full-Stack Web Application · Booking & Admin System",
+    categoryId: "Aplikasi Web Full-Stack · Sistem Booking & Admin",
+    role: "Full-Stack Web Developer",
+    roleId: "Full-Stack Web Developer",
+    year: "2026",
+    status: "completed",
+    featured: false,
+    summary:
+      "A modern barbershop website and real-time slot booking system with an admin panel, powered by Astro 5, Tailwind CSS v4, Supabase, and Vercel serverless API routes.",
+    summaryId:
+      "Website barbershop modern dan sistem booking slot waktu real-time lengkap dengan panel admin, dibangun menggunakan Astro 5, Tailwind CSS v4, Supabase, dan API serverless Vercel.",
+    description:
+      "Good Trouble Barber is a full-stack web application designed to elevate the barbershop's brand presence and streamline appointment scheduling. Customers can browse services, check available time slots, and book directly online, while staff manage schedules and slot availability through a dedicated admin dashboard backed by Supabase.",
+    descriptionId:
+      "Good Trouble Barber adalah aplikasi web full-stack untuk memperkuat kehadiran digital barbershop sekaligus menyederhanakan penjadwalan potong rambut. Pelanggan dapat melihat layanan, mengecek slot waktu yang tersedia, dan melakukan reservasi langsung secara online, sementara tim admin mengelola jadwal dan ketersediaan slot melalui dashboard khusus berbasis Supabase.",
+    problem:
+      "Managing barber appointments manually via chat leads to double bookings, slow confirmations, and poor visibility into daily slot availability.",
+    problemId:
+      "Pengelolaan reservasi barbershop secara manual lewat chat sering menimbulkan jadwal bentrok (double booking), konfirmasi lambat, dan minimnya visibilitas ketersediaan slot harian.",
+    solution:
+      "Developed a responsive Astro + Tailwind CSS frontend paired with serverless API endpoints (/api/slots, /api/book, /api/admin-slot, /api/health) and Supabase database persistence for reliable, real-time booking management.",
+    solutionId:
+      "Mengembangkan frontend responsif Astro + Tailwind CSS yang terhubung dengan endpoint API serverless (/api/slots, /api/book, /api/admin-slot, /api/health) dan database Supabase untuk manajemen reservasi real-time yang handal.",
+    features: [
+      "Modern brand landing page with gallery and service showcase",
+      "Real-time appointment slot availability checker (/api/slots)",
+      "Online customer booking flow (/api/book)",
+      "Dedicated admin panel for managing and toggling slots (/admin & /api/admin-slot)",
+      "Serverless API deployment via @astrojs/vercel",
+      "Persistent relational storage with Supabase",
+    ],
+    featuresId: [
+      "Halaman brand modern dengan galeri dan daftar layanan barbershop",
+      "Pengecekan ketersediaan slot waktu secara real-time (/api/slots)",
+      "Alur pemesanan online pelanggan (/api/book)",
+      "Panel admin khusus untuk mengelola dan mengatur slot (/admin & /api/admin-slot)",
+      "Deployment API serverless menggunakan @astrojs/vercel",
+      "Penyimpanan data relasional terintegrasi dengan Supabase",
+    ],
+    techStack: ["Astro", "Tailwind CSS", "Supabase", "Vercel", "TypeScript"],
+    developmentProcess: [
+      "Brand layout and service showcase UI design",
+      "Supabase schema and environment configuration",
+      "Serverless API route implementation for slots and bookings",
+      "Admin panel workflow for slot management",
+      "Vercel adapter setup and production readiness checks",
+    ],
+    challenges:
+      "Keeping customer slot availability synchronized with admin updates in real time through lightweight serverless API routes.",
+    challengesId:
+      "Menjaga sinkronisasi ketersediaan slot pelanggan dengan pembaruan dari panel admin secara real-time melalui endpoint serverless yang ringan.",
+    outcome:
+      "Delivered a complete, production-ready booking platform that streamlines scheduling for both customers and barbershop staff.",
+    outcomeId:
+      "Menghadirkan platform booking siap produksi yang mempermudah penjadwalan baik bagi pelanggan maupun staf barbershop.",
+    images: [],
+    github: null,
+    liveUrl: null,
+    tags: ["Astro", "Supabase", "Tailwind CSS", "Vercel", "Booking System"],
+  },
+  {
+    slug: "litpers",
+    title: "LITPERS",
+    category: "Enterprise Information System · Multi-Role Web Platform",
+    categoryId: "Sistem Informasi Enterprise · Platform Web Multi-Role",
+    role: "Full-Stack Developer",
+    roleId: "Full-Stack Developer",
+    year: "2026",
+    status: "completed",
+    featured: false,
+    summary:
+      "A comprehensive multi-role web information system built with Laravel 12, Inertia.js v2, Vue 3, and TypeScript to manage SC, SIJ, SKHPP Dinas/Mitra workflows, public tracking, and Word document exports.",
+    summaryId:
+      "Sistem informasi web multi-role komprehensif berbasis Laravel 12, Inertia.js v2, Vue 3, dan TypeScript untuk mengelola operasional SC, SIJ, SKHPP Dinas/Mitra, halaman publik, dan ekspor dokumen Word.",
+    description:
+      "LITPERS is a large-scale institutional web application engineered with Laravel 12 and a modern Vue 3 + Inertia.js v2 frontend. It centralizes multiple operational divisions—including SC, SIJ, SKHPP Dinas, SKHPP Mitra, and Disposisi Surat—providing role-based dashboards powered by Spatie Permission, public status portals, interactive data tables, analytics charts, and automated Word document generation via PHPWord.",
+    descriptionId:
+      "LITPERS adalah aplikasi web institusional berskala besar yang dibangun menggunakan Laravel 12 dan frontend modern Vue 3 + Inertia.js v2. Sistem ini memusatkan berbagai unit operasional—termasuk SC, SIJ, SKHPP Dinas, SKHPP Mitra, dan Disposisi Surat—lengkap dengan dashboard berbasis peran (Spatie Permission), portal informasi publik, tabel data interaktif, grafik analitik, serta pembuatan dokumen Word otomatis dengan PHPWord.",
+    problem:
+      "Coordinating structured administrative records, letter dispositions, and multi-division reporting across separate workflows caused delays, duplicated effort, and inconsistent document formatting.",
+    problemId:
+      "Koordinasi arsip administrasi, disposisi surat, dan pelaporan lintas divisi yang terpisah menyebabkan keterlambatan, duplikasi pekerjaan, dan format dokumen yang tidak seragam.",
+    solution:
+      "Architected a unified Laravel 12 + Inertia Vue 3 platform with granular role-based routing (admin sc, admin sij, admin skhpp mitra, admin skhpp dinas), advanced server-side filtering via Spatie Query Builder, interactive visualizations with Unovis, and automated DOCX exports using PHPWord.",
+    solutionId:
+      "Merancang platform terpadu Laravel 12 + Inertia Vue 3 dengan routing berbasis peran (admin sc, admin sij, admin skhpp mitra, admin skhpp dinas), filter server-side lanjutan via Spatie Query Builder, visualisasi grafik Unovis, dan ekspor dokumen DOCX otomatis dengan PHPWord.",
+    features: [
+      "Multi-role dashboards for SC, SIJ, SKHPP Mitra, and SKHPP Dinas admins",
+      "Public portals for SC, SKHPP Dinas, SKHPP Mitra, and Disposisi Surat",
+      "Role-based access control powered by Spatie Laravel Permission",
+      "Advanced filtering & data tables with Spatie Query Builder and TanStack Table",
+      "Interactive charts and data visualizations using Unovis",
+      "Automated Word document export with PHPWord",
+      "Modern SPA experience with Inertia.js v2, Vue 3, TypeScript, and Tailwind CSS",
+    ],
+    featuresId: [
+      "Dashboard multi-role untuk admin SC, SIJ, SKHPP Mitra, dan SKHPP Dinas",
+      "Portal publik untuk SC, SKHPP Dinas, SKHPP Mitra, dan Disposisi Surat",
+      "Kontrol hak akses berbasis peran menggunakan Spatie Laravel Permission",
+      "Filter lanjutan & tabel data interaktif dengan Spatie Query Builder & TanStack Table",
+      "Grafik analitik dan visualisasi data menggunakan Unovis",
+      "Ekspor dokumen Word (.docx) otomatis menggunakan PHPWord",
+      "Pengalaman SPA modern dengan Inertia.js v2, Vue 3, TypeScript, dan Tailwind CSS",
+    ],
+    techStack: ["Laravel", "PHP", "Vue 3", "Inertia.js", "TypeScript", "Tailwind CSS", "MySQL"],
+    developmentProcess: [
+      "Multi-division workflow mapping and role permission matrix design",
+      "Laravel 12 backend architecture with Spatie Permission & Query Builder",
+      "Inertia.js v2 + Vue 3 + TypeScript frontend and component setup",
+      "Public portal routes and automated dashboard role redirection",
+      "PHPWord document export integration and analytics charts with Unovis",
+      "Code formatting, linting, and production build optimization",
+    ],
+    challenges:
+      "Managing complex multi-role dashboards, public endpoints, and automated document exports cleanly within a single cohesive Laravel + Vue 3 codebase.",
+    challengesId:
+      "Mengelola dashboard multi-role yang kompleks, endpoint publik, dan ekspor dokumen otomatis secara rapi dalam satu basis kode Laravel + Vue 3.",
+    outcome:
+      "Delivered a scalable, unified institutional platform that streamlines daily administrative operations across multiple divisions.",
+    outcomeId:
+      "Menghadirkan platform institusional terpadu yang skalabel untuk mempercepat dan menstandarkan operasional administrasi lintas divisi.",
+    images: [],
+    github: null,
+    liveUrl: null,
+    tags: ["Laravel 12", "Vue 3", "Inertia.js", "TypeScript", "Enterprise System"],
+  },
+  {
     slug: "bs-finance",
     title: "BS-Finance",
     category: "Business Management · Financial Web Application",

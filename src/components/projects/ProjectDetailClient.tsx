@@ -91,6 +91,35 @@ export function ProjectDetailClient({ slug }: Props) {
           {/* Main Content */}
           <div className="flex flex-col gap-14">
 
+            {/* Screenshots */}
+            {project.images.length > 0 && (
+              <AnimateOnScroll>
+                <section aria-labelledby="screenshots-heading">
+                  <p className="mono-label mb-4">
+                    {language === "id" ? "Tangkapan Layar" : "Screenshots"}
+                  </p>
+                  <h2 id="screenshots-heading" className="sr-only">
+                    {language === "id" ? "Galeri Tangkapan Layar Proyek" : "Project Screenshot Gallery"}
+                  </h2>
+                  <div className="grid gap-4">
+                    {project.images.map((src, index) => (
+                      <div
+                        key={src}
+                        className="overflow-hidden rounded-2xl border border-white/[0.08] bg-surface"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={src}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          className="w-full h-auto object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </AnimateOnScroll>
+            )}
+
             {/* Overview */}
             <AnimateOnScroll>
               <section aria-labelledby="overview-heading">
