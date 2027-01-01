@@ -33,6 +33,11 @@ function LocalClock() {
   );
 }
 
+const CHAMFER_SM_STYLE = {
+  clipPath:
+    "polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px)",
+};
+
 export function Footer() {
   const { language, t } = useLanguage();
 
@@ -44,38 +49,59 @@ export function Footer() {
       aria-label="Site footer"
     >
       {/* CTA Section — Proportional, compact, and balanced */}
-      <div className="section-container py-10 sm:py-12 lg:py-16" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+      <div className="section-container py-12 sm:py-16 lg:py-20" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="max-w-3xl">
-          <p
-            className="font-mono text-[0.625rem] tracking-[0.24em] uppercase mb-3"
-            style={{ color: "rgba(244,244,241,0.38)" }}
-          >
-            {t("footer.label")}
-          </p>
-          <h2
-            className="font-serif italic text-[clamp(2.4rem,5.5vw,4.6rem)] leading-none tracking-tight mb-4"
-            style={{ color: "#f4f4f1" }}
-          >
-            {t("footer.title")}
+          <h2 className="text-[clamp(2rem,4.5vw,3.8rem)] leading-[1.12] tracking-tight mb-5">
+            <span
+              className="block font-bold"
+              style={{
+                color: "#aeb8b0",
+                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
+              }}
+            >
+              {language === "id" ? "Mari bangun sesuatu" : "Let's build something"}
+            </span>
+            <span
+              className="block italic font-bold mt-1"
+              style={{ color: "#f4f4f1", fontFamily: "Cambria, Georgia, serif" }}
+            >
+              {language === "id" ? "yang bermanfaat." : "meaningful together."}
+            </span>
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed max-w-xl mb-6 sm:mb-8" style={{ color: "rgba(244,244,241,0.55)" }}>
+          <p
+            className="text-sm sm:text-base leading-relaxed max-w-xl mb-7 sm:mb-8 text-justify"
+            style={{
+              color: "rgba(244,244,241,0.58)",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
+            }}
+          >
             {t("footer.subtitle")}
           </p>
-          <div className="flex flex-wrap gap-4">
-            {/* Primary CTA — off-white fill on dark bg */}
+          <div className="flex flex-wrap gap-3">
+            {/* Primary CTA — Chamfered off-white fill on dark bg */}
             <a
               href={siteConfig.socials.email}
-              className="btn-fill-dark inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-mono text-[0.68rem] font-bold tracking-[0.14em] uppercase cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer hover:opacity-85"
+              style={{
+                ...CHAMFER_SM_STYLE,
+                background: "#f4f4f1",
+                color: "#0b0b0d",
+              }}
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               {t("footer.emailBtn")}
             </a>
-            {/* Secondary ghost */}
+            {/* Secondary chamfered button */}
             <a
               href={siteConfig.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost-dark inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-mono text-[0.68rem] font-semibold tracking-[0.12em] uppercase"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer hover:opacity-80"
+              style={{
+                ...CHAMFER_SM_STYLE,
+                background: "#1c1c22",
+                color: "#f4f4f1",
+              }}
             >
               <LinkedinIcon className="w-3.5 h-3.5" aria-hidden="true" />
               LinkedIn
