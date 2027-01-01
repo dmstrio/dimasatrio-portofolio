@@ -165,31 +165,24 @@ export function FeaturedProjects() {
                     }}
                     aria-label={`View project: ${project.title}`}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className="font-mono text-[0.6rem] tracking-[0.14em] uppercase"
-                        style={{ color: "rgba(244,244,241,0.35)" }}
-                      >
-                        {String(i + 2).padStart(2, "0")}
-                      </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3
+                          className="font-semibold text-xl tracking-tight leading-tight mb-1.5"
+                          style={{ color: "#f4f4f1" }}
+                        >
+                          {project.title}
+                        </h3>
+                        <p
+                          className="font-mono text-[0.6rem] tracking-[0.06em] uppercase"
+                          style={{ color: "rgba(244,244,241,0.38)" }}
+                        >
+                          {project.category}
+                        </p>
+                      </div>
                       <span className="arrow-btn-dark inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0">
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
-                    </div>
-
-                    <div>
-                      <h3
-                        className="font-semibold text-xl tracking-tight leading-tight mb-1.5"
-                        style={{ color: "#f4f4f1" }}
-                      >
-                        {project.title}
-                      </h3>
-                      <p
-                        className="font-mono text-[0.6rem] tracking-[0.06em] uppercase"
-                        style={{ color: "rgba(244,244,241,0.38)" }}
-                      >
-                        {project.category}
-                      </p>
                     </div>
 
                     <p
